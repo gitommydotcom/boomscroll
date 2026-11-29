@@ -1,7 +1,35 @@
 {
- "latest": "2026-11-28-sera",
- "updatedAt": "2026-11-28T23:01:24.344Z",
+ "latest": "2026-11-29-mattina",
+ "updatedAt": "2026-11-29T11:35:17.209Z",
  "editions": [
+  {
+   "id": "2026-11-29-mattina",
+   "slot": "mattina",
+   "date": "2026-11-29",
+   "generatedAt": "2026-11-29T10:53:49.801Z",
+   "count": 56,
+   "highlights": [
+    "Scoperta una nuova specie di proto-amphibiano vissuta 309 milioni anni fa",
+    "Il fronte africano della guerra russa: perché l’Ucraina insegue Mosca dal Sudan al Mediterraneo",
+    "Nepal: dibattito sul futuro delle dighe dopo le inondazioni di agosto"
+   ],
+   "categories": {
+    "arte": 5,
+    "lingue": 2,
+    "curiosita": 3,
+    "divertimento": 2,
+    "poesia": 1,
+    "produttivita": 2,
+    "tech": 12,
+    "scienza": 4,
+    "notizie": 14,
+    "natura": 2,
+    "design": 5,
+    "cultura": 2,
+    "psicologia": 1,
+    "storia": 1
+   }
+  },
   {
    "id": "2026-11-28-sera",
    "slot": "sera",
