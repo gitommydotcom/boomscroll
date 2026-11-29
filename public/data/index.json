@@ -1,7 +1,34 @@
 {
- "latest": "2026-11-29-mattina",
- "updatedAt": "2026-11-29T11:35:17.209Z",
+ "latest": "2026-11-29-pomeriggio",
+ "updatedAt": "2026-11-29T18:51:20.161Z",
  "editions": [
+  {
+   "id": "2026-11-29-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-11-29",
+   "generatedAt": "2026-11-29T17:43:34.209Z",
+   "count": 56,
+   "highlights": [
+    "Eroe di Bondi Beach premiato con l'alto riconoscimento per il valore in Australia",
+    "Rischio di carestia a Taizzah, Yemen: l'allarme delle Nazioni Unite",
+    "Cattelan in una Fabbrica Locomotive: Come le Vecchie Fabbriche Sono State Trasformate dalla Cultura"
+   ],
+   "categories": {
+    "arte": 5,
+    "divertimento": 4,
+    "poesia": 1,
+    "scienza": 6,
+    "natura": 1,
+    "universita": 2,
+    "storia": 2,
+    "cultura": 3,
+    "notizie": 14,
+    "design": 4,
+    "tech": 10,
+    "curiosita": 3,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-11-29-mattina",
    "slot": "mattina",
