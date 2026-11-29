@@ -1,7 +1,35 @@
 {
- "latest": "2026-11-29-pomeriggio",
- "updatedAt": "2026-11-29T18:51:20.161Z",
+ "latest": "2026-11-29-sera",
+ "updatedAt": "2026-11-29T23:06:55.439Z",
  "editions": [
+  {
+   "id": "2026-11-29-sera",
+   "slot": "sera",
+   "date": "2026-11-29",
+   "generatedAt": "2026-11-29T22:09:07.975Z",
+   "count": 49,
+   "highlights": [
+    "1947: L'assemblea generale delle Nazioni Unite vota per la partizione della Palestina fra arabi ed ebrei.",
+    "Recensione: VisionQuest è un finale soddisfacente per la trilogia di WandaVision",
+    "Grotta di Chauvet: cavalli della preistoria, un gufo inciso e altre opere d'arte di 37.000 anni fa"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 1,
+    "natura": 3,
+    "universita": 1,
+    "scienza": 4,
+    "storia": 4,
+    "curiosita": 2,
+    "tech": 9,
+    "psicologia": 1,
+    "notizie": 14,
+    "cultura": 1,
+    "design": 3,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-11-29-pomeriggio",
    "slot": "pomeriggio",
