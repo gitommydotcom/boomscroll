@@ -1,7 +1,37 @@
 {
- "latest": "2026-11-29-sera",
- "updatedAt": "2026-11-29T23:06:55.439Z",
+ "latest": "2026-11-30-mattina",
+ "updatedAt": "2026-11-30T12:59:38.190Z",
  "editions": [
+  {
+   "id": "2026-11-30-mattina",
+   "slot": "mattina",
+   "date": "2026-11-30",
+   "generatedAt": "2026-11-30T12:08:44.960Z",
+   "count": 83,
+   "highlights": [
+    "Incontra Meriem Chabani, la Scelta di Mariam Issoufou per l'Architetto più Influente del Prossimo Decennio",
+    "Il presidente filippino Rodrigo Duterte si difende all'ICC – perché il caso è così importante",
+    "BaseRSI: Miglioramento Ricorsivo di un Modello Visione-Linguaggio Base tramite Addestramento senza Addestramento (Training-Free Harness Internalization)"
+   ],
+   "categories": {
+    "natura": 5,
+    "arte": 9,
+    "lingue": 2,
+    "curiosita": 4,
+    "divertimento": 3,
+    "poesia": 1,
+    "notizie": 15,
+    "storia": 3,
+    "cultura": 6,
+    "tech": 11,
+    "psicologia": 4,
+    "design": 7,
+    "filosofia": 1,
+    "scienza": 9,
+    "universita": 1,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-11-29-sera",
    "slot": "sera",
