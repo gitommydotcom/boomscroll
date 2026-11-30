@@ -1,7 +1,37 @@
 {
- "latest": "2026-11-30-mattina",
- "updatedAt": "2026-11-30T12:59:38.190Z",
+ "latest": "2026-11-30-pomeriggio",
+ "updatedAt": "2026-11-30T23:29:11.991Z",
  "editions": [
+  {
+   "id": "2026-11-30-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-11-30",
+   "generatedAt": "2026-11-30T22:24:36.967Z",
+   "count": 101,
+   "highlights": [
+    "Il comportamento emerge al di fuori del mondo fisico?",
+    "A MIT, Darío Gil SM ’00, PhD ’03 dice: \"Siamo nel bel mezzo di una rivoluzione informatica\"",
+    "Mosquito Malati Spingono Gru Cenerini Hawaii alla Soglia del Disastro"
+   ],
+   "categories": {
+    "scienza": 17,
+    "arte": 7,
+    "divertimento": 5,
+    "poesia": 1,
+    "universita": 9,
+    "natura": 8,
+    "lingue": 2,
+    "tech": 12,
+    "cultura": 5,
+    "notizie": 15,
+    "filosofia": 1,
+    "storia": 4,
+    "design": 8,
+    "curiosita": 4,
+    "produttivita": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-11-30-mattina",
    "slot": "mattina",
