@@ -1,7 +1,36 @@
 {
- "latest": "2026-11-30-pomeriggio",
- "updatedAt": "2026-11-30T23:29:11.991Z",
+ "latest": "2026-11-30-sera",
+ "updatedAt": "2026-12-01T07:26:25.882Z",
  "editions": [
+  {
+   "id": "2026-11-30-sera",
+   "slot": "sera",
+   "date": "2026-11-30",
+   "generatedAt": "2026-12-01T05:45:29.525Z",
+   "count": 78,
+   "highlights": [
+    "La Russia vuole inviare armi nucleari nello spazio?",
+    "Una nuova terapia sperimentale potrebbe essere la 'cura più vicina' per il cancro al pancreas, uno dei tumori più letali",
+    "Organizzazione non profit indigena utilizza l’accensione controllata del fuoco e l'aviazione per ripristinare la terra desertica australiana"
+   ],
+   "categories": {
+    "natura": 6,
+    "arte": 5,
+    "lingue": 2,
+    "poesia": 1,
+    "divertimento": 1,
+    "tech": 11,
+    "scienza": 9,
+    "design": 8,
+    "psicologia": 4,
+    "universita": 4,
+    "notizie": 14,
+    "cultura": 6,
+    "storia": 2,
+    "curiosita": 3,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-11-30-pomeriggio",
    "slot": "pomeriggio",
