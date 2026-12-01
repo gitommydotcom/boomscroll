@@ -1,7 +1,36 @@
 {
- "latest": "2026-11-30-sera",
- "updatedAt": "2026-12-01T07:26:25.882Z",
+ "latest": "2026-12-01-mattina",
+ "updatedAt": "2026-12-01T20:59:17.494Z",
  "editions": [
+  {
+   "id": "2026-12-01-mattina",
+   "slot": "mattina",
+   "date": "2026-12-01",
+   "generatedAt": "2026-12-01T19:49:18.210Z",
+   "count": 98,
+   "highlights": [
+    "Indonesia continua a deforestare per mega-aziende agricole",
+    "Donne con disturbi di pressione alta durante la gravidanza due volte più propense ad avere infarto o ictus in età adulta",
+    "All’origine dei campi magnetici nell’universo"
+   ],
+   "categories": {
+    "scienza": 16,
+    "arte": 6,
+    "curiosita": 5,
+    "divertimento": 3,
+    "poesia": 2,
+    "universita": 5,
+    "notizie": 15,
+    "storia": 3,
+    "cultura": 7,
+    "tech": 15,
+    "produttivita": 2,
+    "natura": 6,
+    "filosofia": 2,
+    "design": 8,
+    "psicologia": 3
+   }
+  },
   {
    "id": "2026-11-30-sera",
    "slot": "sera",
