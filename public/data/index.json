@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-02-pomeriggio",
- "updatedAt": "2026-12-02T08:32:22.980Z",
+ "latest": "2026-12-02-sera",
+ "updatedAt": "2026-12-02T14:42:46.186Z",
  "editions": [
+  {
+   "id": "2026-12-02-sera",
+   "slot": "sera",
+   "date": "2026-12-02",
+   "generatedAt": "2026-12-02T13:05:12.583Z",
+   "count": 90,
+   "highlights": [
+    "Gaia individua 26 buchi neri nascosti tracciando le stelle",
+    "L'ultimo e più grande rilascio di dati della missione Gaia è un tesoro di scoperte galattiche",
+    "Al via \"Anche io avrò cura di te\", la raccolta fondi promossa dal Gruppo GEDI a favore della Fondazione Bambino Gesù"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 1,
+    "scienza": 11,
+    "storia": 6,
+    "universita": 6,
+    "curiosita": 5,
+    "cultura": 11,
+    "natura": 8,
+    "tech": 15,
+    "notizie": 12,
+    "design": 7,
+    "psicologia": 2,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-02-pomeriggio",
    "slot": "pomeriggio",
