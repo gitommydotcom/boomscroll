@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-01-mattina",
- "updatedAt": "2026-12-01T20:59:17.494Z",
+ "latest": "2026-12-02-pomeriggio",
+ "updatedAt": "2026-12-02T08:32:22.980Z",
  "editions": [
+  {
+   "id": "2026-12-02-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-02",
+   "generatedAt": "2026-12-02T06:49:06.884Z",
+   "count": 99,
+   "highlights": [
+    "Una nuova forma di memoria aiuta i robot ad apprendere abilità complesse",
+    "Di dei e mostri",
+    "Aumento delle sfide per le reti aziendali con la modernizzazione dell'IA"
+   ],
+   "categories": {
+    "natura": 7,
+    "arte": 4,
+    "lingue": 3,
+    "curiosita": 10,
+    "divertimento": 3,
+    "poesia": 1,
+    "universita": 8,
+    "tech": 11,
+    "design": 10,
+    "scienza": 10,
+    "notizie": 16,
+    "cultura": 6,
+    "filosofia": 1,
+    "storia": 4,
+    "psicologia": 4,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-01-mattina",
    "slot": "mattina",
