@@ -1,7 +1,38 @@
 {
- "latest": "2026-12-03-mattina",
- "updatedAt": "2026-12-03T02:30:13.046Z",
+ "latest": "2026-12-03-pomeriggio",
+ "updatedAt": "2026-12-03T12:06:07.406Z",
  "editions": [
+  {
+   "id": "2026-12-03-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-03",
+   "generatedAt": "2026-12-03T11:22:32.774Z",
+   "count": 111,
+   "highlights": [
+    "Questa pittura del 1931 di Harriet Tubman, commissionata da una storica college afroamericana, è stata venduta per 14.5 milioni di dollari all'asta, suscitando un dibattito tra le ex studentesse",
+    "7 lezioni di Warren Buffett, che ha iniziato a investire all'età di 11 anni e si è ritirato con 144 miliardi di dollari",
+    "Una storia del cemento: Davenport, CA"
+   ],
+   "categories": {
+    "natura": 9,
+    "arte": 5,
+    "lingue": 3,
+    "divertimento": 3,
+    "poesia": 2,
+    "universita": 9,
+    "storia": 4,
+    "curiosita": 7,
+    "tech": 16,
+    "scienza": 13,
+    "notizie": 15,
+    "cultura": 8,
+    "filosofia": 1,
+    "psicologia": 5,
+    "antropologia": 1,
+    "design": 8,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-12-03-mattina",
    "slot": "mattina",
