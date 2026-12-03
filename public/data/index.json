@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-03-pomeriggio",
- "updatedAt": "2026-12-03T12:06:07.406Z",
+ "latest": "2026-12-03-sera",
+ "updatedAt": "2026-12-03T18:59:23.011Z",
  "editions": [
+  {
+   "id": "2026-12-03-sera",
+   "slot": "sera",
+   "date": "2026-12-03",
+   "generatedAt": "2026-12-03T17:15:54.489Z",
+   "count": 90,
+   "highlights": [
+    "La Nebulosa Africa: la prima immagine di MeerKat+",
+    "Scimmie Sembrano Rubare Snack Meno Spesso Dai Loro Amici, Suggerendo Che Hanno Aspettative Sociali L'Una Dall'Altra, Proprio Come Gli Umani",
+    "L'arte pubblica ambiziosa può trasformare i viaggi in aerei in un piacere? Un nuovo aeroporto della città di New York scommette 67 milioni di dollari."
+   ],
+   "categories": {
+    "scienza": 15,
+    "arte": 5,
+    "divertimento": 3,
+    "poesia": 1,
+    "natura": 5,
+    "design": 8,
+    "cultura": 8,
+    "universita": 6,
+    "filosofia": 2,
+    "curiosita": 5,
+    "notizie": 14,
+    "tech": 13,
+    "storia": 3,
+    "psicologia": 2
+   }
+  },
   {
    "id": "2026-12-03-pomeriggio",
    "slot": "pomeriggio",
