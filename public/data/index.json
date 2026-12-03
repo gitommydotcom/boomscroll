@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-02-sera",
- "updatedAt": "2026-12-02T14:42:46.186Z",
+ "latest": "2026-12-03-mattina",
+ "updatedAt": "2026-12-03T02:30:13.046Z",
  "editions": [
+  {
+   "id": "2026-12-03-mattina",
+   "slot": "mattina",
+   "date": "2026-12-03",
+   "generatedAt": "2026-12-03T00:57:51.287Z",
+   "count": 95,
+   "highlights": [
+    "Reazioni che rompono i legami chimici preferiscono i loop",
+    "Cracked: ricercatori risolvono il paradosso della resistenza delle gusci d'uovo",
+    "E se i satelliti del futuro fossero fatti di legno?"
+   ],
+   "categories": {
+    "scienza": 15,
+    "arte": 7,
+    "curiosita": 5,
+    "poesia": 2,
+    "divertimento": 4,
+    "cultura": 10,
+    "psicologia": 5,
+    "universita": 6,
+    "notizie": 14,
+    "design": 8,
+    "tech": 12,
+    "natura": 2,
+    "produttivita": 2,
+    "storia": 3
+   }
+  },
   {
    "id": "2026-12-02-sera",
    "slot": "sera",
