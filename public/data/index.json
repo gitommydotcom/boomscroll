@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-04-mattina",
- "updatedAt": "2026-12-04T05:12:07.227Z",
+ "latest": "2026-12-04-pomeriggio",
+ "updatedAt": "2026-12-04T19:11:24.713Z",
  "editions": [
+  {
+   "id": "2026-12-04-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-04",
+   "generatedAt": "2026-12-04T18:02:54.695Z",
+   "count": 114,
+   "highlights": [
+    "Centinaia di buchi neri rivelano segreti dell'universo",
+    "Un pulsar fuggitivo si allontana dalla sua casa",
+    "L'Agenzia Spaziale Europea svela un catalogo senza precedenti di stelle, buchi neri e potenziali esopianeti rilevati dalla sua sonda Gaia"
+   ],
+   "categories": {
+    "scienza": 20,
+    "arte": 5,
+    "natura": 9,
+    "lingue": 2,
+    "divertimento": 3,
+    "poesia": 2,
+    "tech": 15,
+    "universita": 7,
+    "curiosita": 6,
+    "notizie": 15,
+    "design": 9,
+    "cultura": 10,
+    "filosofia": 3,
+    "psicologia": 4,
+    "storia": 3,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-04-mattina",
    "slot": "mattina",
