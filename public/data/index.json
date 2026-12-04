@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-04-pomeriggio",
- "updatedAt": "2026-12-04T19:11:24.713Z",
+ "latest": "2026-12-04-sera",
+ "updatedAt": "2026-12-04T23:58:13.151Z",
  "editions": [
+  {
+   "id": "2026-12-04-sera",
+   "slot": "sera",
+   "date": "2026-12-04",
+   "generatedAt": "2026-12-04T22:28:44.611Z",
+   "count": 81,
+   "highlights": [
+    "Scoperta un telegramma di nove parole che annuncia l'attacco a Pearl Harbor",
+    "Fusione di due stelle in tempo reale",
+    "Gli attacchi dei coloni contro le chiese in Cisgiordania"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 2,
+    "natura": 5,
+    "scienza": 11,
+    "psicologia": 6,
+    "universita": 6,
+    "storia": 4,
+    "notizie": 14,
+    "curiosita": 4,
+    "filosofia": 1,
+    "tech": 11,
+    "design": 8,
+    "cultura": 3,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-04-pomeriggio",
    "slot": "pomeriggio",
