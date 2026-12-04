@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-03-sera",
- "updatedAt": "2026-12-03T18:59:23.011Z",
+ "latest": "2026-12-04-mattina",
+ "updatedAt": "2026-12-04T05:12:07.227Z",
  "editions": [
+  {
+   "id": "2026-12-04-mattina",
+   "slot": "mattina",
+   "date": "2026-12-04",
+   "generatedAt": "2026-12-04T03:30:56.759Z",
+   "count": 94,
+   "highlights": [
+    "Un farmaco per tenere a bada i tumori al seno comuni",
+    "I resti di 39 antenati Naga sono stati riportati in India",
+    "Tecnologia in allerta per le minacce alla crittografia"
+   ],
+   "categories": {
+    "arte": 6,
+    "curiosita": 7,
+    "lingue": 1,
+    "poesia": 1,
+    "divertimento": 2,
+    "universita": 6,
+    "tech": 13,
+    "notizie": 14,
+    "scienza": 15,
+    "storia": 7,
+    "cultura": 11,
+    "design": 7,
+    "filosofia": 1,
+    "natura": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-03-sera",
    "slot": "sera",
