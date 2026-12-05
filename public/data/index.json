@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-04-sera",
- "updatedAt": "2026-12-04T23:58:13.151Z",
+ "latest": "2026-12-05-mattina",
+ "updatedAt": "2026-12-05T12:33:31.850Z",
  "editions": [
+  {
+   "id": "2026-12-05-mattina",
+   "slot": "mattina",
+   "date": "2026-12-05",
+   "generatedAt": "2026-12-05T11:05:02.016Z",
+   "count": 75,
+   "highlights": [
+    "Matisse: opere tappeti e manufatti",
+    "Questa città antica era una volta il centro di scultura dell’Impero Romano. Gli archeologi che scavano nelle sue rovine hanno scoperto una statua a grandezza naturale di una misteriosa donna",
+    "Il più grande ponte faunalistico apre vicino a Los Angeles. Dovrebbe aiutare i puma a tornare dalla portata dell'estinzione locale"
+   ],
+   "categories": {
+    "arte": 7,
+    "lingue": 2,
+    "curiosita": 3,
+    "divertimento": 3,
+    "poesia": 1,
+    "cultura": 8,
+    "scienza": 10,
+    "tech": 11,
+    "storia": 1,
+    "natura": 5,
+    "notizie": 14,
+    "design": 5,
+    "psicologia": 1,
+    "universita": 2,
+    "produttivita": 1,
+    "filosofia": 1
+   }
+  },
   {
    "id": "2026-12-04-sera",
    "slot": "sera",
