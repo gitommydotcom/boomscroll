@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-05-pomeriggio",
- "updatedAt": "2026-12-05T18:56:24.816Z",
+ "latest": "2026-12-05-sera",
+ "updatedAt": "2026-12-05T23:28:29.991Z",
  "editions": [
+  {
+   "id": "2026-12-05-sera",
+   "slot": "sera",
+   "date": "2026-12-05",
+   "generatedAt": "2026-12-05T22:17:25.495Z",
+   "count": 68,
+   "highlights": [
+    "The super El Niño is peaking — forecasts for 2027 are ominous",
+    "Dichiarazione congiunta OpenAI e Anthropic sulle vulnerabilità crittografiche",
+    "¿El mes de noviembre rompió otro récord alarmante de temperatura?"
+   ],
+   "categories": {
+    "arte": 6,
+    "poesia": 1,
+    "divertimento": 2,
+    "natura": 7,
+    "scienza": 11,
+    "universita": 3,
+    "curiosita": 3,
+    "tech": 11,
+    "notizie": 14,
+    "design": 4,
+    "cultura": 4,
+    "psicologia": 1,
+    "storia": 1
+   }
+  },
   {
    "id": "2026-12-05-pomeriggio",
    "slot": "pomeriggio",
