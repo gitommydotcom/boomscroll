@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-05-mattina",
- "updatedAt": "2026-12-05T12:33:31.850Z",
+ "latest": "2026-12-05-pomeriggio",
+ "updatedAt": "2026-12-05T18:56:24.816Z",
  "editions": [
+  {
+   "id": "2026-12-05-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-05",
+   "generatedAt": "2026-12-05T17:54:56.956Z",
+   "count": 69,
+   "highlights": [
+    "OpenAI annuncia un nuovo traguardo matematico: la congettura di Poincaré risolta dall'IA",
+    "Come Essere Più Gentili: Due MILLE ANNI di Saggezza, da Marco Aurelio a Einstein",
+    "Yiyun Li e il linguaggio quasi postumo"
+   ],
+   "categories": {
+    "arte": 6,
+    "divertimento": 2,
+    "poesia": 1,
+    "universita": 4,
+    "natura": 4,
+    "scienza": 8,
+    "notizie": 16,
+    "lingue": 1,
+    "cultura": 7,
+    "storia": 4,
+    "design": 4,
+    "filosofia": 1,
+    "tech": 9,
+    "psicologia": 1,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-05-mattina",
    "slot": "mattina",
