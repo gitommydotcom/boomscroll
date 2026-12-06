@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-06-mattina",
- "updatedAt": "2026-12-06T11:59:16.261Z",
+ "latest": "2026-12-06-pomeriggio",
+ "updatedAt": "2026-12-06T19:00:12.834Z",
  "editions": [
+  {
+   "id": "2026-12-06-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-06",
+   "generatedAt": "2026-12-06T17:50:13.257Z",
+   "count": 58,
+   "highlights": [
+    "1972: Viene lanciato l'ultimo Saturn V con uomini a bordo; trasporta l'Apollo 17 nell'ultima missione del Programma Apollo.",
+    "Muore Frania Eisenbach Haverland, ultima sopravvissuta allo Shoah a 100 anni",
+    "Steam Next Fest cancellato, indie sviluppatori in crisi"
+   ],
+   "categories": {
+    "arte": 5,
+    "divertimento": 3,
+    "poesia": 1,
+    "scienza": 6,
+    "universita": 2,
+    "natura": 5,
+    "storia": 2,
+    "produttivita": 2,
+    "curiosita": 1,
+    "notizie": 14,
+    "tech": 10,
+    "design": 4,
+    "psicologia": 1,
+    "cultura": 2
+   }
+  },
   {
    "id": "2026-12-06-mattina",
    "slot": "mattina",
