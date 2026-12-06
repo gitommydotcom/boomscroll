@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-06-pomeriggio",
- "updatedAt": "2026-12-06T19:00:12.834Z",
+ "latest": "2026-12-06-sera",
+ "updatedAt": "2026-12-06T23:09:55.835Z",
  "editions": [
+  {
+   "id": "2026-12-06-sera",
+   "slot": "sera",
+   "date": "2026-12-06",
+   "generatedAt": "2026-12-06T22:21:59.592Z",
+   "count": 49,
+   "highlights": [
+    "Dovrebbero le foreste sacre contare verso gli obiettivi globali di conservazione 30x30?",
+    "Surface Studio avvolge una foresta urbana terrazzata all'interno di un tetto nero a forma di U per un ristorante a Bangkok",
+    "Lumine 2: Agente generalista per giochi AAA completi"
+   ],
+   "categories": {
+    "arte": 3,
+    "poesia": 1,
+    "divertimento": 1,
+    "natura": 3,
+    "universita": 3,
+    "storia": 3,
+    "scienza": 6,
+    "design": 3,
+    "tech": 8,
+    "curiosita": 1,
+    "psicologia": 1,
+    "notizie": 14,
+    "cultura": 2
+   }
+  },
   {
    "id": "2026-12-06-pomeriggio",
    "slot": "pomeriggio",
