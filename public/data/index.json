@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-05-sera",
- "updatedAt": "2026-12-05T23:28:29.991Z",
+ "latest": "2026-12-06-mattina",
+ "updatedAt": "2026-12-06T11:59:16.261Z",
  "editions": [
+  {
+   "id": "2026-12-06-mattina",
+   "slot": "mattina",
+   "date": "2026-12-06",
+   "generatedAt": "2026-12-06T10:45:54.792Z",
+   "count": 64,
+   "highlights": [
+    "Un nuovo strumento contro le infezioni fungine resistenti ai farmaci",
+    "Dalla maschiosfera al voto per le estreme destre: come odio e rancore diventano consenso politico contro i diritti delle donne",
+    "Olio di renna"
+   ],
+   "categories": {
+    "arte": 4,
+    "lingue": 3,
+    "curiosita": 3,
+    "divertimento": 3,
+    "poesia": 1,
+    "psicologia": 2,
+    "tech": 10,
+    "scienza": 5,
+    "storia": 3,
+    "cultura": 3,
+    "universita": 2,
+    "notizie": 14,
+    "design": 4,
+    "natura": 6,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-05-sera",
    "slot": "sera",
