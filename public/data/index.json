@@ -1,7 +1,38 @@
 {
- "latest": "2026-12-07-mattina",
- "updatedAt": "2026-12-07T12:47:50.750Z",
+ "latest": "2026-12-07-pomeriggio",
+ "updatedAt": "2026-12-08T00:29:16.225Z",
  "editions": [
+  {
+   "id": "2026-12-07-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-07",
+   "generatedAt": "2026-12-07T22:45:35.268Z",
+   "count": 102,
+   "highlights": [
+    "¿Qué podemos aprender de la absurdidad de los cerebros de Boltzmann?",
+    "Il cambiamento climatico ha caricato d'aria l'El Niño più forte mai registrato",
+    "Un astronauta nello spazio ha appena corso una maratona a terra fissandosi su un tapis roulante a bordo della Stazione Spaziale Internazionale."
+   ],
+   "categories": {
+    "arte": 7,
+    "divertimento": 4,
+    "poesia": 1,
+    "scienza": 14,
+    "universita": 8,
+    "cultura": 12,
+    "natura": 5,
+    "tech": 12,
+    "curiosita": 5,
+    "lingue": 3,
+    "notizie": 15,
+    "storia": 4,
+    "antropologia": 1,
+    "design": 7,
+    "filosofia": 1,
+    "psicologia": 2,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-07-mattina",
    "slot": "mattina",
