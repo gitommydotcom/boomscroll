@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-08-mattina",
- "updatedAt": "2026-12-08T15:09:21.223Z",
+ "latest": "2026-12-08-pomeriggio",
+ "updatedAt": "2026-12-08T23:02:42.768Z",
  "editions": [
+  {
+   "id": "2026-12-08-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-08",
+   "generatedAt": "2026-12-08T21:19:25.028Z",
+   "count": 97,
+   "highlights": [
+    "L'Oceano Artico in Grave Pericolo: Rapporto di Allarme",
+    "Il Creatore di Pokémon Go Costruisce un Modello AI che Riflette il Mondo Reale",
+    "Nuova specie di ‘serpente cieco’ onora una donna schiava che ha contribuito a ripristinare le foreste di Rio"
+   ],
+   "categories": {
+    "natura": 10,
+    "arte": 9,
+    "divertimento": 2,
+    "poesia": 1,
+    "notizie": 16,
+    "tech": 13,
+    "universita": 9,
+    "curiosita": 5,
+    "scienza": 12,
+    "produttivita": 1,
+    "lingue": 1,
+    "cultura": 6,
+    "storia": 2,
+    "design": 7,
+    "psicologia": 2,
+    "antropologia": 1
+   }
+  },
   {
    "id": "2026-12-08-mattina",
    "slot": "mattina",
