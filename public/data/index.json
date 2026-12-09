@@ -1,7 +1,38 @@
 {
- "latest": "2026-12-08-sera",
- "updatedAt": "2026-12-09T02:02:25.762Z",
+ "latest": "2026-12-09-mattina",
+ "updatedAt": "2026-12-09T17:04:48.921Z",
  "editions": [
+  {
+   "id": "2026-12-09-mattina",
+   "slot": "mattina",
+   "date": "2026-12-09",
+   "generatedAt": "2026-12-09T15:22:36.919Z",
+   "count": 95,
+   "highlights": [
+    "Lune Gonfie e Pianeti In Fiamma: Cose Strane Succedono nella Nebulosa di Orione",
+    "MIT ospiterà un computer quantistico di Google nel suo nuovo Quantum Systems Laboratory",
+    "Un modo migliore per identificare molecole sconosciute"
+   ],
+   "categories": {
+    "natura": 8,
+    "arte": 7,
+    "lingue": 1,
+    "curiosita": 5,
+    "poesia": 2,
+    "divertimento": 2,
+    "psicologia": 4,
+    "scienza": 11,
+    "storia": 4,
+    "cultura": 9,
+    "tech": 12,
+    "universita": 4,
+    "notizie": 14,
+    "filosofia": 1,
+    "design": 9,
+    "produttivita": 1,
+    "antropologia": 1
+   }
+  },
   {
    "id": "2026-12-08-sera",
    "slot": "sera",
