@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-08-pomeriggio",
- "updatedAt": "2026-12-08T23:02:42.768Z",
+ "latest": "2026-12-08-sera",
+ "updatedAt": "2026-12-09T02:02:25.762Z",
  "editions": [
+  {
+   "id": "2026-12-08-sera",
+   "slot": "sera",
+   "date": "2026-12-08",
+   "generatedAt": "2026-12-09T01:17:49.584Z",
+   "count": 77,
+   "highlights": [
+    "Fisico ‘Schiaccia’ l'Oggetto Più Grande Mai in uno Stato Quantistico",
+    "Thomas H. Begay, Uno dei Narvao Sopravvissuti alla Seconda Guerra Mondiale, Muore all'Età di 101 Anni. I Suoi Messaggi Infrangibili Aiutarono i Marines a Vincere l'Iwo Jima",
+    "Scomposizione dei ‘Chemicali Perpetui’: Un Metodo Efficiente di Yale"
+   ],
+   "categories": {
+    "natura": 7,
+    "arte": 5,
+    "lingue": 1,
+    "poesia": 1,
+    "divertimento": 1,
+    "universita": 7,
+    "notizie": 15,
+    "storia": 3,
+    "scienza": 10,
+    "antropologia": 1,
+    "curiosita": 4,
+    "design": 7,
+    "tech": 8,
+    "cultura": 4,
+    "produttivita": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-08-pomeriggio",
    "slot": "pomeriggio",
