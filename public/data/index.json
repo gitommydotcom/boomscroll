@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-10-pomeriggio",
- "updatedAt": "2026-12-10T07:11:19.814Z",
+ "updatedAt": "2026-12-10T18:52:16.016Z",
  "editions": [
   {
    "id": "2026-12-10-pomeriggio",
@@ -30,6 +30,36 @@
     "filosofia": 1,
     "storia": 3,
     "antropologia": 1
+   }
+  },
+  {
+   "id": "2026-12-10-mattina",
+   "slot": "mattina",
+   "date": "2026-12-10",
+   "generatedAt": "2026-12-10T17:10:58.264Z",
+   "count": 95,
+   "highlights": [
+    "Approcci Formale alle Procedure Sociali",
+    "Focus: Mappa 3D del sottocorticale cerebrale",
+    "Felicity conditions: il cinema e le regole del processo"
+   ],
+   "categories": {
+    "scienza": 15,
+    "arte": 6,
+    "natura": 6,
+    "divertimento": 2,
+    "poesia": 1,
+    "storia": 5,
+    "universita": 6,
+    "cultura": 10,
+    "curiosita": 3,
+    "tech": 14,
+    "filosofia": 1,
+    "notizie": 14,
+    "design": 7,
+    "psicologia": 3,
+    "produttivita": 1,
+    "abitudini": 1
    }
   },
   {
