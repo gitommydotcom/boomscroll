@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-10-pomeriggio",
- "updatedAt": "2026-12-10T01:01:28.232Z",
+ "updatedAt": "2026-12-10T07:11:19.814Z",
  "editions": [
   {
    "id": "2026-12-10-pomeriggio",
@@ -29,6 +29,37 @@
     "cultura": 7,
     "filosofia": 1,
     "storia": 3,
+    "antropologia": 1
+   }
+  },
+  {
+   "id": "2026-12-09-sera",
+   "slot": "sera",
+   "date": "2026-12-09",
+   "generatedAt": "2026-12-10T05:41:39.509Z",
+   "count": 82,
+   "highlights": [
+    "Un Sistema di Ragionamento Guida gli LLM a Scegliere la Migliore Strategia di Risoluzione dei Problemi",
+    "DNA Antico Traccia le Origini delle Razze Canine Europee",
+    "Studio Pangenomico Scopre Nuove Varianti nei Geni Legati all'Autismo"
+   ],
+   "categories": {
+    "natura": 5,
+    "arte": 9,
+    "scienza": 12,
+    "lingue": 2,
+    "poesia": 1,
+    "divertimento": 2,
+    "universita": 7,
+    "cultura": 6,
+    "design": 7,
+    "notizie": 14,
+    "filosofia": 1,
+    "tech": 7,
+    "storia": 3,
+    "curiosita": 2,
+    "psicologia": 1,
+    "produttivita": 2,
     "antropologia": 1
    }
   },
