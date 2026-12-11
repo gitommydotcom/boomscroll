@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-10-pomeriggio",
- "updatedAt": "2026-12-10T18:52:16.016Z",
+ "latest": "2026-12-11-pomeriggio",
+ "updatedAt": "2026-12-11T04:14:29.111Z",
  "editions": [
+  {
+   "id": "2026-12-11-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-11",
+   "generatedAt": "2026-12-11T02:33:03.014Z",
+   "count": 99,
+   "highlights": [
+    "Henneberg e Shao ricevono premi dell'U.S. Department of Energy",
+    "Mistero attorno alla più giovane galassia “morta”",
+    "Roundtables: Cosa funziona, cosa cambia, cosa succede nel 2027"
+   ],
+   "categories": {
+    "arte": 5,
+    "natura": 8,
+    "curiosita": 8,
+    "lingue": 2,
+    "poesia": 1,
+    "divertimento": 4,
+    "tech": 10,
+    "universita": 9,
+    "design": 8,
+    "scienza": 12,
+    "notizie": 17,
+    "cultura": 8,
+    "filosofia": 1,
+    "storia": 3,
+    "produttivita": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-10-pomeriggio",
    "slot": "pomeriggio",
