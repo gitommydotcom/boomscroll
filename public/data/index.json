@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-11-sera",
- "updatedAt": "2026-12-11T09:00:02.682Z",
+ "updatedAt": "2026-12-11T20:15:05.438Z",
  "editions": [
   {
    "id": "2026-12-11-sera",
@@ -59,6 +59,36 @@
     "storia": 3,
     "produttivita": 2,
     "psicologia": 1
+   }
+  },
+  {
+   "id": "2026-12-11-mattina",
+   "slot": "mattina",
+   "date": "2026-12-11",
+   "generatedAt": "2026-12-11T18:35:40.678Z",
+   "count": 102,
+   "highlights": [
+    "La vindicazione di Ernst Mach?",
+    "Previsioni: il 2027 sarà l'anno più caldo di sempre",
+    "La sonda BepiColombo si è separata con successo su Mercurio"
+   ],
+   "categories": {
+    "scienza": 14,
+    "arte": 5,
+    "divertimento": 3,
+    "poesia": 2,
+    "natura": 10,
+    "notizie": 12,
+    "universita": 4,
+    "tech": 15,
+    "cultura": 10,
+    "curiosita": 5,
+    "storia": 7,
+    "design": 8,
+    "psicologia": 4,
+    "produttivita": 1,
+    "filosofia": 1,
+    "antropologia": 1
    }
   },
   {
