@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-12-sera",
- "updatedAt": "2026-12-12T08:36:43.651Z",
+ "updatedAt": "2026-12-12T18:10:19.113Z",
  "editions": [
   {
    "id": "2026-12-12-sera",
@@ -58,6 +58,34 @@
     "filosofia": 1,
     "storia": 2,
     "psicologia": 1
+   }
+  },
+  {
+   "id": "2026-12-12-mattina",
+   "slot": "mattina",
+   "date": "2026-12-12",
+   "generatedAt": "2026-12-12T17:14:32.421Z",
+   "count": 72,
+   "highlights": [
+    "La Vita Misteriosa che Incombe sotto i Ghiacciai Polari",
+    "In vendita: programma spaziale personalizzato, pronto per il lancio",
+    "Ex raccoglitori di uova guidano pattuglie notturne per salvare le tartarughe di fiume malesi in via d'estinzione"
+   ],
+   "categories": {
+    "arte": 2,
+    "divertimento": 3,
+    "poesia": 1,
+    "scienza": 10,
+    "tech": 11,
+    "universita": 5,
+    "storia": 5,
+    "cultura": 8,
+    "natura": 5,
+    "design": 6,
+    "notizie": 12,
+    "psicologia": 1,
+    "curiosita": 1,
+    "produttivita": 2
    }
   },
   {
