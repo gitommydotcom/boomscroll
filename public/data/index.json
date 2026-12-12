@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-11-sera",
- "updatedAt": "2026-12-11T20:15:05.438Z",
+ "latest": "2026-12-12-pomeriggio",
+ "updatedAt": "2026-12-12T04:04:55.397Z",
  "editions": [
+  {
+   "id": "2026-12-12-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-12",
+   "generatedAt": "2026-12-12T02:23:47.017Z",
+   "count": 93,
+   "highlights": [
+    "Una nuova visione dell'universo dalla Terra",
+    "Venere abitabile? Forse, per poco e in epoca remota",
+    "Come un disco in vinile intorno a una stella"
+   ],
+   "categories": {
+    "arte": 4,
+    "curiosita": 6,
+    "lingue": 2,
+    "divertimento": 3,
+    "poesia": 2,
+    "natura": 8,
+    "universita": 8,
+    "scienza": 13,
+    "notizie": 17,
+    "tech": 12,
+    "cultura": 6,
+    "design": 8,
+    "filosofia": 1,
+    "storia": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-11-sera",
    "slot": "sera",
