@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-13-pomeriggio",
- "updatedAt": "2026-12-13T02:22:03.605Z",
+ "updatedAt": "2026-12-13T07:08:07.723Z",
  "editions": [
   {
    "id": "2026-12-13-pomeriggio",
@@ -36,29 +36,30 @@
    "id": "2026-12-12-sera",
    "slot": "sera",
    "date": "2026-12-12",
-   "generatedAt": "2026-12-12T07:40:09.829Z",
-   "count": 69,
+   "generatedAt": "2026-12-13T05:56:47.984Z",
+   "count": 70,
    "highlights": [
-    "GPT-6.3 Astra",
-    "A Abu Dhabi apre il Guggenheim progettato da Frank Gehry",
-    "Benin supera quasi tutte le nazioni industrializzate secondo il Nature Index"
+    "Alzheimer: scoperto meccanismo che scatena la neruoinfiammazione",
+    "Tigre scappato recuperato vivo in India dopo una settimana di fuga",
+    "Andrew J. Strathern"
    ],
    "categories": {
-    "arte": 4,
+    "arte": 5,
     "lingue": 1,
-    "poesia": 1,
-    "divertimento": 2,
-    "scienza": 8,
-    "tech": 13,
-    "design": 7,
-    "natura": 5,
-    "notizie": 14,
-    "storia": 3,
-    "curiosita": 3,
+    "poesia": 2,
+    "divertimento": 3,
+    "scienza": 9,
+    "design": 9,
+    "natura": 4,
+    "antropologia": 1,
     "cultura": 4,
+    "storia": 2,
+    "tech": 9,
     "universita": 2,
+    "curiosita": 3,
+    "notizie": 13,
     "produttivita": 1,
-    "psicologia": 1
+    "psicologia": 2
    }
   },
   {
