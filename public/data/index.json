@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-12-sera",
- "updatedAt": "2026-12-12T18:10:19.113Z",
+ "latest": "2026-12-13-pomeriggio",
+ "updatedAt": "2026-12-13T02:22:03.605Z",
  "editions": [
+  {
+   "id": "2026-12-13-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-13",
+   "generatedAt": "2026-12-13T01:07:13.030Z",
+   "count": 68,
+   "highlights": [
+    "Scoppia una Guerra Matematica: OpenAI Sminuisce le Pretese di Prova di Anthropic",
+    "Ricercatori in Etiopia hanno rinvenuto le prove più antiche di macellazione di elefanti, risalenti a 2.6 milioni di anni fa",
+    "Voyager 1: NASA ripristina le comunicazioni dopo l'intervento di 'riavvia e spegni'"
+   ],
+   "categories": {
+    "arte": 3,
+    "curiosita": 3,
+    "lingue": 1,
+    "poesia": 1,
+    "divertimento": 4,
+    "universita": 4,
+    "storia": 4,
+    "scienza": 5,
+    "natura": 4,
+    "cultura": 6,
+    "notizie": 15,
+    "antropologia": 1,
+    "design": 6,
+    "tech": 9,
+    "produttivita": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-12-sera",
    "slot": "sera",
