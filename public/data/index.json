@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-13-pomeriggio",
- "updatedAt": "2026-12-13T07:08:07.723Z",
+ "updatedAt": "2026-12-13T17:39:12.387Z",
  "editions": [
   {
    "id": "2026-12-13-pomeriggio",
@@ -30,6 +30,36 @@
     "tech": 9,
     "produttivita": 1,
     "psicologia": 1
+   }
+  },
+  {
+   "id": "2026-12-13-mattina",
+   "slot": "mattina",
+   "date": "2026-12-13",
+   "generatedAt": "2026-12-13T16:32:43.178Z",
+   "count": 62,
+   "highlights": [
+    "1974: Malta diventa una repubblica.",
+    "La scienza dell'immortalità e la legge fondamentale per trovare significato nelle nostre vite mortali",
+    "Ucraina: Zelensky chiede al G20 di identificare l'aggressore"
+   ],
+   "categories": {
+    "arte": 3,
+    "divertimento": 4,
+    "lingue": 1,
+    "poesia": 1,
+    "universita": 2,
+    "cultura": 4,
+    "storia": 3,
+    "psicologia": 2,
+    "curiosita": 2,
+    "filosofia": 1,
+    "notizie": 14,
+    "design": 4,
+    "tech": 11,
+    "scienza": 5,
+    "natura": 4,
+    "produttivita": 1
    }
   },
   {
