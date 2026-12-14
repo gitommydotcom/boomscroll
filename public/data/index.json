@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-14-pomeriggio",
- "updatedAt": "2026-12-14T06:39:34.096Z",
+ "updatedAt": "2026-12-14T18:52:37.811Z",
  "editions": [
   {
    "id": "2026-12-14-pomeriggio",
@@ -29,6 +29,36 @@
     "notizie": 14,
     "psicologia": 1,
     "storia": 2
+   }
+  },
+  {
+   "id": "2026-12-14-mattina",
+   "slot": "mattina",
+   "date": "2026-12-14",
+   "generatedAt": "2026-12-14T17:54:36.655Z",
+   "count": 86,
+   "highlights": [
+    "I Boschi Sentono?",
+    "Riavvolgere il nastro della vita",
+    "Archeologi Trovano Centinaia di Cranio Sepolti Sotto un Anfiteatro Romano in Spagna. Gli Ossa Potrebbero Appartener a Vittime di una Massacro del 209 A.C."
+   ],
+   "categories": {
+    "arte": 5,
+    "divertimento": 2,
+    "poesia": 2,
+    "storia": 4,
+    "universita": 3,
+    "cultura": 5,
+    "tech": 14,
+    "filosofia": 3,
+    "scienza": 14,
+    "notizie": 12,
+    "curiosita": 5,
+    "natura": 6,
+    "produttivita": 2,
+    "design": 5,
+    "antropologia": 1,
+    "psicologia": 3
    }
   },
   {
