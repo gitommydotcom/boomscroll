@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-13-pomeriggio",
- "updatedAt": "2026-12-13T17:39:12.387Z",
+ "latest": "2026-12-14-pomeriggio",
+ "updatedAt": "2026-12-14T01:59:45.156Z",
  "editions": [
+  {
+   "id": "2026-12-14-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-14",
+   "generatedAt": "2026-12-14T00:46:32.554Z",
+   "count": 56,
+   "highlights": [
+    "1948: American physicists Thomas T. Goldsmith Jr. and Estle Ray Mann were awarded a patent for their cathode-ray tube amusement device, the first interactive electronic game.",
+    "Darwin sul Potere del Piacere",
+    "Auto che respirano, piegano e cambiano colore: l’evoluzione di una pelle automobilistica vivente"
+   ],
+   "categories": {
+    "arte": 3,
+    "curiosita": 3,
+    "lingue": 2,
+    "poesia": 1,
+    "divertimento": 3,
+    "scienza": 4,
+    "natura": 4,
+    "universita": 1,
+    "design": 5,
+    "produttivita": 1,
+    "cultura": 2,
+    "tech": 10,
+    "notizie": 14,
+    "psicologia": 1,
+    "storia": 2
+   }
+  },
   {
    "id": "2026-12-13-pomeriggio",
    "slot": "pomeriggio",
