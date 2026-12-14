@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-14-pomeriggio",
- "updatedAt": "2026-12-14T01:59:45.156Z",
+ "updatedAt": "2026-12-14T06:39:34.096Z",
  "editions": [
   {
    "id": "2026-12-14-pomeriggio",
@@ -29,6 +29,36 @@
     "notizie": 14,
     "psicologia": 1,
     "storia": 2
+   }
+  },
+  {
+   "id": "2026-12-13-sera",
+   "slot": "sera",
+   "date": "2026-12-13",
+   "generatedAt": "2026-12-14T05:38:16.899Z",
+   "count": 54,
+   "highlights": [
+    "Analisi: Come un Imprevisto Calo della Produzione di Prodotti Chimici da Carbone ha Ridotto le Emissioni di CO2 in Cina",
+    "Riconosciuta una rana Himalayana scomparsa da oltre 40 anni in India",
+    "Terremoto in Gansu, Cina: 61 Morti"
+   ],
+   "categories": {
+    "natura": 5,
+    "arte": 3,
+    "lingue": 1,
+    "poesia": 1,
+    "divertimento": 2,
+    "universita": 2,
+    "storia": 2,
+    "scienza": 3,
+    "notizie": 14,
+    "tech": 10,
+    "filosofia": 1,
+    "design": 4,
+    "psicologia": 2,
+    "cultura": 2,
+    "produttivita": 1,
+    "curiosita": 1
    }
   },
   {
