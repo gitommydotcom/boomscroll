@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-14-pomeriggio",
- "updatedAt": "2026-12-14T18:52:37.811Z",
+ "latest": "2026-12-15-pomeriggio",
+ "updatedAt": "2026-12-15T08:18:10.157Z",
  "editions": [
+  {
+   "id": "2026-12-15-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-15",
+   "generatedAt": "2026-12-15T06:31:09.640Z",
+   "count": 97,
+   "highlights": [
+    "A Abu Dhabi apre il più grande museo Guggenheim dopo 20 anni di lavoro",
+    "L'esercizio fisico è un potente rimedio",
+    "Verificate i risultati matematici rivoluzionari di Anthropic da un matematico indipendente"
+   ],
+   "categories": {
+    "natura": 6,
+    "scienza": 12,
+    "arte": 7,
+    "lingue": 4,
+    "curiosita": 7,
+    "divertimento": 4,
+    "poesia": 1,
+    "tech": 16,
+    "universita": 7,
+    "cultura": 9,
+    "notizie": 15,
+    "design": 5,
+    "storia": 1,
+    "filosofia": 1,
+    "psicologia": 2
+   }
+  },
   {
    "id": "2026-12-14-pomeriggio",
    "slot": "pomeriggio",
