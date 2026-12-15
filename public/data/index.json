@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-15-sera",
- "updatedAt": "2026-12-15T13:03:24.311Z",
+ "updatedAt": "2026-12-15T23:42:29.816Z",
  "editions": [
   {
    "id": "2026-12-15-sera",
@@ -58,6 +58,35 @@
     "storia": 1,
     "filosofia": 1,
     "psicologia": 2
+   }
+  },
+  {
+   "id": "2026-12-15-mattina",
+   "slot": "mattina",
+   "date": "2026-12-15",
+   "generatedAt": "2026-12-15T22:01:00.878Z",
+   "count": 96,
+   "highlights": [
+    "Utilizzo della scienza dei materiali computazionale per l'ingegneria di combustibili ad alto consumo",
+    "NASA rileva una struttura mai vista prima ai margini della bolla protettiva del Sole, insieme ad altre anomalie",
+    "Su Didymos, l’ombra di Dimorphos"
+   ],
+   "categories": {
+    "scienza": 18,
+    "arte": 7,
+    "divertimento": 3,
+    "poesia": 1,
+    "universita": 6,
+    "storia": 5,
+    "cultura": 11,
+    "produttivita": 2,
+    "tech": 12,
+    "natura": 5,
+    "curiosita": 3,
+    "design": 8,
+    "filosofia": 1,
+    "psicologia": 2,
+    "notizie": 12
    }
   },
   {
