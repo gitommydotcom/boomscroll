@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-15-pomeriggio",
- "updatedAt": "2026-12-15T08:18:10.157Z",
+ "latest": "2026-12-15-sera",
+ "updatedAt": "2026-12-15T13:03:24.311Z",
  "editions": [
+  {
+   "id": "2026-12-15-sera",
+   "slot": "sera",
+   "date": "2026-12-15",
+   "generatedAt": "2026-12-15T11:59:31.085Z",
+   "count": 68,
+   "highlights": [
+    "Limiti strutturali",
+    "Astronomi Scoprono le Prime Lune Note Oltre Il Nostro Sistema Solare?",
+    "Nanotubi di carbonio, la superficie influenza l'attività dei neuroni: nuove prospettive per le neuroprotesi"
+   ],
+   "categories": {
+    "arte": 7,
+    "poesia": 1,
+    "divertimento": 2,
+    "scienza": 8,
+    "design": 8,
+    "universita": 4,
+    "notizie": 14,
+    "natura": 2,
+    "storia": 1,
+    "tech": 8,
+    "cultura": 6,
+    "filosofia": 1,
+    "psicologia": 2,
+    "curiosita": 1,
+    "produttivita": 3
+   }
+  },
   {
    "id": "2026-12-15-pomeriggio",
    "slot": "pomeriggio",
