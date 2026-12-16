@@ -1,6 +1,6 @@
 {
  "latest": "2026-12-16-sera",
- "updatedAt": "2026-12-16T08:41:24.897Z",
+ "updatedAt": "2026-12-16T14:30:15.751Z",
  "editions": [
   {
    "id": "2026-12-16-sera",
@@ -58,6 +58,35 @@
     "design": 6,
     "psicologia": 1,
     "cultura": 6
+   }
+  },
+  {
+   "id": "2026-12-16-mattina",
+   "slot": "mattina",
+   "date": "2026-12-16",
+   "generatedAt": "2026-12-16T13:43:04.556Z",
+   "count": 75,
+   "highlights": [
+    "Il degrado delle terre agricole: catalizzatore di conflitti, avverte l’ONU",
+    "Ricercatori esumeranno l'unica ossa rimasta di Guglielmo il Conquistatore per conoscere meglio la sua vita e morte",
+    "Lvk: cento di queste onde gravitazionali"
+   ],
+   "categories": {
+    "arte": 5,
+    "poesia": 2,
+    "divertimento": 1,
+    "natura": 4,
+    "tech": 10,
+    "design": 9,
+    "cultura": 4,
+    "universita": 2,
+    "storia": 2,
+    "scienza": 13,
+    "curiosita": 1,
+    "notizie": 14,
+    "filosofia": 2,
+    "produttivita": 3,
+    "psicologia": 3
    }
   },
   {
