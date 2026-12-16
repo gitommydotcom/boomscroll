@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-16-pomeriggio",
- "updatedAt": "2026-12-16T06:04:52.889Z",
+ "latest": "2026-12-16-sera",
+ "updatedAt": "2026-12-16T08:41:24.897Z",
  "editions": [
+  {
+   "id": "2026-12-16-sera",
+   "slot": "sera",
+   "date": "2026-12-16",
+   "generatedAt": "2026-12-16T07:23:29.709Z",
+   "count": 68,
+   "highlights": [
+    "Archeologi scavano una massiccia cattedrale millenaria in Sudan che potrebbe essere stata un centro di potere cristiano lungo il Nilo",
+    "Conflitto tra Elefanti ed Umani in Etiopia: Una Tragedia Familiare",
+    "Dove il Vietnam ha perso l'ultimo rinoceronte, il turismo offre una nuova via alla conservazione"
+   ],
+   "categories": {
+    "natura": 4,
+    "arte": 4,
+    "lingue": 2,
+    "divertimento": 4,
+    "poesia": 1,
+    "storia": 3,
+    "universita": 5,
+    "scienza": 5,
+    "tech": 10,
+    "cultura": 4,
+    "design": 7,
+    "notizie": 14,
+    "curiosita": 2,
+    "filosofia": 1,
+    "antropologia": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-16-pomeriggio",
    "slot": "pomeriggio",
