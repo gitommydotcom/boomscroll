@@ -1,35 +1,35 @@
 {
  "latest": "2026-12-16-sera",
- "updatedAt": "2026-12-16T21:08:22.892Z",
+ "updatedAt": "2026-12-17T00:19:22.701Z",
  "editions": [
   {
    "id": "2026-12-16-sera",
    "slot": "sera",
    "date": "2026-12-16",
-   "generatedAt": "2026-12-16T07:23:29.709Z",
-   "count": 68,
+   "generatedAt": "2026-12-16T22:38:08.080Z",
+   "count": 89,
    "highlights": [
-    "Archeologi scavano una massiccia cattedrale millenaria in Sudan che potrebbe essere stata un centro di potere cristiano lungo il Nilo",
-    "Conflitto tra Elefanti ed Umani in Etiopia: Una Tragedia Familiare",
-    "Dove il Vietnam ha perso l'ultimo rinoceronte, il turismo offre una nuova via alla conservazione"
+    "Luce da un pianeta solitario suggerisce una triade di lune extrasolari",
+    "Quinti musei britannici hanno salvato 90 rari fossili giurassici dal loro esportazione all'estero, inclusi esemplari forse scoperti dalla pioniera paleontologa Mary Anning",
+    "Un fondatore di startup ha usato l’IA per identificare 500 articoli scientifici che potrebbero essere basati su dati falsificati – incluso uno da un premio Nobel"
    ],
    "categories": {
-    "natura": 4,
-    "arte": 4,
+    "scienza": 14,
+    "arte": 5,
+    "natura": 5,
     "lingue": 2,
-    "divertimento": 4,
     "poesia": 1,
-    "storia": 3,
-    "universita": 5,
-    "scienza": 5,
-    "tech": 10,
-    "cultura": 4,
-    "design": 7,
+    "divertimento": 3,
+    "cultura": 9,
+    "universita": 6,
+    "design": 8,
+    "storia": 1,
     "notizie": 14,
-    "curiosita": 2,
     "filosofia": 1,
-    "antropologia": 1,
-    "psicologia": 1
+    "tech": 14,
+    "curiosita": 3,
+    "psicologia": 2,
+    "antropologia": 1
    }
   },
   {
