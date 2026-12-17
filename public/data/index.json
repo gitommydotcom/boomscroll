@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-17-pomeriggio",
- "updatedAt": "2026-12-17T16:49:49.011Z",
+ "latest": "2026-12-17-sera",
+ "updatedAt": "2026-12-17T21:13:48.138Z",
  "editions": [
+  {
+   "id": "2026-12-17-sera",
+   "slot": "sera",
+   "date": "2026-12-17",
+   "generatedAt": "2026-12-17T19:42:45.985Z",
+   "count": 75,
+   "highlights": [
+    "Abbiamo mai visto una galassia così chimicamente ‘pura’ prima.",
+    "I cercatori di longevità sono spesso i 'cattivi'. Una coppia vuole cambiare lo script.",
+    "I campioni dell’asteroide Bennu rivelano alcuni aspetti della chimica essenziale della vita, pur in assenza di vita"
+   ],
+   "categories": {
+    "scienza": 15,
+    "arte": 5,
+    "divertimento": 3,
+    "poesia": 1,
+    "tech": 10,
+    "universita": 4,
+    "notizie": 14,
+    "cultura": 4,
+    "natura": 3,
+    "design": 7,
+    "curiosita": 5,
+    "storia": 2,
+    "filosofia": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-17-pomeriggio",
    "slot": "pomeriggio",
