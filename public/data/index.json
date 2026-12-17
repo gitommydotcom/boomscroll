@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-17-mattina",
- "updatedAt": "2026-12-17T10:23:52.751Z",
+ "latest": "2026-12-17-pomeriggio",
+ "updatedAt": "2026-12-17T16:49:49.011Z",
  "editions": [
+  {
+   "id": "2026-12-17-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-17",
+   "generatedAt": "2026-12-17T15:46:27.780Z",
+   "count": 82,
+   "highlights": [
+    "La Fine dell'Empatia",
+    "Per un viaggio galattico, costruisci un motore stellare",
+    "Dipinti Van Gogh e Pesci Record: Oggetti che Hanno Sconvolto le Case d'Aste nel 2026"
+   ],
+   "categories": {
+    "arte": 6,
+    "poesia": 1,
+    "divertimento": 2,
+    "scienza": 8,
+    "notizie": 16,
+    "tech": 13,
+    "curiosita": 6,
+    "natura": 5,
+    "storia": 4,
+    "lingue": 1,
+    "design": 8,
+    "cultura": 6,
+    "filosofia": 1,
+    "psicologia": 3,
+    "universita": 1,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-17-mattina",
    "slot": "mattina",
