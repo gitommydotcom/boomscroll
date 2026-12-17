@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-16-sera",
- "updatedAt": "2026-12-17T00:19:22.701Z",
+ "latest": "2026-12-17-mattina",
+ "updatedAt": "2026-12-17T10:23:52.751Z",
  "editions": [
+  {
+   "id": "2026-12-17-mattina",
+   "slot": "mattina",
+   "date": "2026-12-17",
+   "generatedAt": "2026-12-17T08:47:00.409Z",
+   "count": 81,
+   "highlights": [
+    "La telecamera Gaia produce una mappa a due miliardi di stelle della Via Lattea",
+    "Gas quasi incontaminato nel cosmo primordiale",
+    "Il cambiamento climatico innescherà sbiancamento massivo dei coralli nei prossimi sei mesi"
+   ],
+   "categories": {
+    "natura": 7,
+    "arte": 6,
+    "lingue": 2,
+    "curiosita": 6,
+    "poesia": 1,
+    "divertimento": 2,
+    "notizie": 15,
+    "tech": 11,
+    "universita": 3,
+    "cultura": 8,
+    "psicologia": 3,
+    "scienza": 9,
+    "design": 6,
+    "storia": 1,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-16-sera",
    "slot": "sera",
