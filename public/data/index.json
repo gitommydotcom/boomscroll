@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-18-pomeriggio",
- "updatedAt": "2026-12-18T16:47:36.939Z",
+ "latest": "2026-12-18-sera",
+ "updatedAt": "2026-12-18T21:27:06.085Z",
  "editions": [
+  {
+   "id": "2026-12-18-sera",
+   "slot": "sera",
+   "date": "2026-12-18",
+   "generatedAt": "2026-12-18T19:44:14.154Z",
+   "count": 77,
+   "highlights": [
+    "Sensore Magnetico Quantistico Permette la Navigazione in Ambienti Senza GPS",
+    "Carl Sagan: Un'Eredità Scientifica",
+    "1941: Nella notte fra il 18 e il 19 sei incursori della Xª Flottiglia MAS della Regia Marina forzano la base navale britannica di Alessandria d'Egitto, danneggiando le navi da battaglia britanniche Queen Elizabeth e Valiant."
+   ],
+   "categories": {
+    "scienza": 14,
+    "arte": 5,
+    "divertimento": 3,
+    "poesia": 1,
+    "storia": 3,
+    "universita": 4,
+    "curiosita": 4,
+    "notizie": 14,
+    "tech": 9,
+    "natura": 5,
+    "psicologia": 1,
+    "design": 7,
+    "cultura": 6,
+    "antropologia": 1
+   }
+  },
   {
    "id": "2026-12-18-pomeriggio",
    "slot": "pomeriggio",
