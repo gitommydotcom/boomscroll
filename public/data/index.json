@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-17-sera",
- "updatedAt": "2026-12-17T21:13:48.138Z",
+ "latest": "2026-12-18-mattina",
+ "updatedAt": "2026-12-18T10:23:24.086Z",
  "editions": [
+  {
+   "id": "2026-12-18-mattina",
+   "slot": "mattina",
+   "date": "2026-12-18",
+   "generatedAt": "2026-12-18T08:42:16.721Z",
+   "count": 91,
+   "highlights": [
+    "Terapia genica sviluppata da neuroscienziati del MIT mostra promesse per raro disturbo dello sviluppo neurologico",
+    "Topi possono respirare attraverso la pelle",
+    "Rivelato: Il Regno Unito è a 170 milioni di sterline sotto la promessa di finanziamento delle foreste – dopo aver affermato di averla ‘superata’"
+   ],
+   "categories": {
+    "natura": 7,
+    "arte": 7,
+    "lingue": 2,
+    "curiosita": 6,
+    "poesia": 2,
+    "divertimento": 4,
+    "scienza": 11,
+    "storia": 2,
+    "cultura": 10,
+    "produttivita": 2,
+    "universita": 5,
+    "design": 7,
+    "tech": 8,
+    "filosofia": 1,
+    "notizie": 14,
+    "psicologia": 3
+   }
+  },
   {
    "id": "2026-12-17-sera",
    "slot": "sera",
