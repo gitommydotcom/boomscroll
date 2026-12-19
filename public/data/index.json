@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-19-pomeriggio",
- "updatedAt": "2026-12-19T16:27:13.624Z",
+ "latest": "2026-12-19-sera",
+ "updatedAt": "2026-12-19T20:13:21.754Z",
  "editions": [
+  {
+   "id": "2026-12-19-sera",
+   "slot": "sera",
+   "date": "2026-12-19",
+   "generatedAt": "2026-12-19T19:06:03.326Z",
+   "count": 59,
+   "highlights": [
+    "Roadmap per il Primo Volo di Starship dalla Florida",
+    "Più di 60.000 esemplari faunici sequestrati in un’operazione globale annuale che coinvolge 139 paesi",
+    "La Romania Accusa la Russia di Attacchi a Tre Navi Merci nelle Sue Acque NATO"
+   ],
+   "categories": {
+    "arte": 3,
+    "divertimento": 3,
+    "poesia": 1,
+    "natura": 4,
+    "storia": 3,
+    "universita": 2,
+    "scienza": 8,
+    "notizie": 14,
+    "filosofia": 1,
+    "design": 4,
+    "tech": 10,
+    "cultura": 4,
+    "psicologia": 1,
+    "curiosita": 1
+   }
+  },
   {
    "id": "2026-12-19-pomeriggio",
    "slot": "pomeriggio",
