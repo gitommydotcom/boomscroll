@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-18-sera",
- "updatedAt": "2026-12-18T21:27:06.085Z",
+ "latest": "2026-12-19-mattina",
+ "updatedAt": "2026-12-19T09:09:03.403Z",
  "editions": [
+  {
+   "id": "2026-12-19-mattina",
+   "slot": "mattina",
+   "date": "2026-12-19",
+   "generatedAt": "2026-12-19T08:26:17.931Z",
+   "count": 82,
+   "highlights": [
+    "C’è uno sciamano nel tuo giardino",
+    "India Trasforma il Complesso Governativo Coloniale di Nuova Delhi nel Più Grande Museo del Mondo, Raccontando 5.000 Anni di Storia",
+    "Chimici trasformano l'anidride carbonica dall'aria in plastica riciclabile"
+   ],
+   "categories": {
+    "arte": 6,
+    "lingue": 2,
+    "curiosita": 7,
+    "poesia": 1,
+    "divertimento": 4,
+    "natura": 4,
+    "tech": 10,
+    "cultura": 10,
+    "scienza": 8,
+    "storia": 5,
+    "filosofia": 1,
+    "design": 6,
+    "universita": 3,
+    "notizie": 13,
+    "psicologia": 2
+   }
+  },
   {
    "id": "2026-12-18-sera",
    "slot": "sera",
