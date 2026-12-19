@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-19-mattina",
- "updatedAt": "2026-12-19T09:09:03.403Z",
+ "latest": "2026-12-19-pomeriggio",
+ "updatedAt": "2026-12-19T16:27:13.624Z",
  "editions": [
+  {
+   "id": "2026-12-19-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-19",
+   "generatedAt": "2026-12-19T14:57:12.699Z",
+   "count": 71,
+   "highlights": [
+    "John Harrison: Benvenuti a Weirdland",
+    "Questo magnifico cranio di Ankylosaurus è tra i più completi mai scoperti. Potrebbe essere la chiave per svelare alcuni dei segreti di questo dinosauro corazzato.",
+    "L'acquario dell'Amazzonia: quando il Rio Negro è la fonte di vita"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 2,
+    "natura": 3,
+    "universita": 4,
+    "design": 6,
+    "notizie": 17,
+    "cultura": 5,
+    "tech": 9,
+    "scienza": 9,
+    "lingue": 2,
+    "storia": 4,
+    "produttivita": 1,
+    "psicologia": 2,
+    "filosofia": 1,
+    "curiosita": 1
+   }
+  },
   {
    "id": "2026-12-19-mattina",
    "slot": "mattina",
