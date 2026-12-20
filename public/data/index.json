@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-20-pomeriggio",
- "updatedAt": "2026-12-20T16:25:46.791Z",
+ "latest": "2026-12-20-sera",
+ "updatedAt": "2026-12-20T20:12:51.551Z",
  "editions": [
+  {
+   "id": "2026-12-20-sera",
+   "slot": "sera",
+   "date": "2026-12-20",
+   "generatedAt": "2026-12-20T19:17:05.014Z",
+   "count": 54,
+   "highlights": [
+    "Marie Chemorin su gelatina, rituali alimentari e la bellezza dell’effimero",
+    "Come Alexios I Comneno rinnovò la flotta navale bizantina",
+    "Codar-Bio-Bench: Valutazione di Agenti Autonomi su Studi Bioinformatici Aperti con Punteggio Multimodale Basato sull'Evidenza"
+   ],
+   "categories": {
+    "arte": 4,
+    "divertimento": 4,
+    "poesia": 1,
+    "tech": 11,
+    "natura": 6,
+    "universita": 2,
+    "storia": 3,
+    "design": 3,
+    "scienza": 3,
+    "notizie": 13,
+    "cultura": 2,
+    "produttivita": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-20-pomeriggio",
    "slot": "pomeriggio",
