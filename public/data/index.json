@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-20-mattina",
- "updatedAt": "2026-12-20T09:16:24.374Z",
+ "latest": "2026-12-20-pomeriggio",
+ "updatedAt": "2026-12-20T16:25:46.791Z",
  "editions": [
+  {
+   "id": "2026-12-20-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-20",
+   "generatedAt": "2026-12-20T15:13:02.021Z",
+   "count": 64,
+   "highlights": [
+    "Il Custode del Tempo: Un'Ode Illustrata all'Ascolto della Chiamata della Propria Vocazione",
+    "OpenAI risolve un problema matematico da milione di dollari: la congettura di Birch e Swinnerton-Dyer",
+    "Cosa ha determinato il caldo e le tempeste straordinarie del 2026? El Niño è solo parte della risposta."
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 3,
+    "universita": 3,
+    "scienza": 8,
+    "storia": 2,
+    "natura": 5,
+    "cultura": 4,
+    "notizie": 15,
+    "lingue": 1,
+    "tech": 10,
+    "psicologia": 1,
+    "design": 4,
+    "filosofia": 1,
+    "produttivita": 1,
+    "curiosita": 1
+   }
+  },
   {
    "id": "2026-12-20-mattina",
    "slot": "mattina",
