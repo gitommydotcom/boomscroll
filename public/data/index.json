@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-21-mattina",
- "updatedAt": "2026-12-21T10:21:50.473Z",
+ "latest": "2026-12-21-pomeriggio",
+ "updatedAt": "2026-12-21T19:52:31.117Z",
  "editions": [
+  {
+   "id": "2026-12-21-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-21",
+   "generatedAt": "2026-12-21T18:51:59.329Z",
+   "count": 88,
+   "highlights": [
+    "Una teoria chiave della scienza informatica viene smentita, sconvolgendo i computer scientist",
+    "Perso e ritrovato",
+    "Studio apre una via verso una produzione di ammoniaca più sostenibile"
+   ],
+   "categories": {
+    "arte": 10,
+    "divertimento": 3,
+    "poesia": 1,
+    "universita": 5,
+    "scienza": 15,
+    "curiosita": 5,
+    "cultura": 4,
+    "lingue": 2,
+    "design": 5,
+    "natura": 3,
+    "notizie": 16,
+    "tech": 10,
+    "storia": 5,
+    "psicologia": 2,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-12-21-mattina",
    "slot": "mattina",
