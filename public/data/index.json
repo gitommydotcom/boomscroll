@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-20-sera",
- "updatedAt": "2026-12-20T20:12:51.551Z",
+ "latest": "2026-12-21-mattina",
+ "updatedAt": "2026-12-21T10:21:50.473Z",
  "editions": [
+  {
+   "id": "2026-12-21-mattina",
+   "slot": "mattina",
+   "date": "2026-12-21",
+   "generatedAt": "2026-12-21T09:30:52.488Z",
+   "count": 66,
+   "highlights": [
+    "Privilegio relazionale",
+    "L'IA Potrebbe Aumentare le Emissioni Globali di 11 Percento nei Prossimi 15 Anni",
+    "Taiwan: la ‘nonna forestiera’ 83 anni corre per salvare un bosco urbano"
+   ],
+   "categories": {
+    "arte": 4,
+    "lingue": 2,
+    "curiosita": 3,
+    "poesia": 2,
+    "divertimento": 3,
+    "storia": 4,
+    "scienza": 2,
+    "cultura": 8,
+    "tech": 10,
+    "natura": 6,
+    "notizie": 14,
+    "design": 4,
+    "universita": 1,
+    "antropologia": 1,
+    "psicologia": 2
+   }
+  },
   {
    "id": "2026-12-20-sera",
    "slot": "sera",
