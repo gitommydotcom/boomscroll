@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-21-sera",
- "updatedAt": "2026-12-21T23:20:07.179Z",
+ "latest": "2026-12-22-mattina",
+ "updatedAt": "2026-12-22T10:14:27.764Z",
  "editions": [
+  {
+   "id": "2026-12-22-mattina",
+   "slot": "mattina",
+   "date": "2026-12-22",
+   "generatedAt": "2026-12-22T09:26:16.978Z",
+   "count": 81,
+   "highlights": [
+    "Creare dispositivi elettronici flessibili per salvare vite",
+    "La Grande Barriera Corallina di fronte a Gravi Danni da El Niño",
+    "I 10 migliori racconti sui dinosauri del 2026"
+   ],
+   "categories": {
+    "arte": 4,
+    "lingue": 2,
+    "curiosita": 4,
+    "poesia": 1,
+    "divertimento": 2,
+    "universita": 6,
+    "scienza": 12,
+    "cultura": 9,
+    "produttivita": 1,
+    "tech": 10,
+    "natura": 6,
+    "storia": 4,
+    "notizie": 13,
+    "design": 5,
+    "psicologia": 2
+   }
+  },
   {
    "id": "2026-12-21-sera",
    "slot": "sera",
