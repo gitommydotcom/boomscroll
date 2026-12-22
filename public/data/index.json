@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-22-pomeriggio",
- "updatedAt": "2026-12-22T17:58:44.491Z",
+ "latest": "2026-12-22-sera",
+ "updatedAt": "2026-12-22T21:34:00.033Z",
  "editions": [
+  {
+   "id": "2026-12-22-sera",
+   "slot": "sera",
+   "date": "2026-12-22",
+   "generatedAt": "2026-12-22T20:49:47.961Z",
+   "count": 75,
+   "highlights": [
+    "MIT News",
+    "Scienziati Inventano una Tecnica che Estrae il Biossido di Carbonio e lo Trasforma in Plastica Riciclabile",
+    "Una falla nel kernel Linux permette agli attaccanti di ottenere privilegi di root"
+   ],
+   "categories": {
+    "arte": 7,
+    "poesia": 2,
+    "divertimento": 2,
+    "tech": 13,
+    "storia": 4,
+    "universita": 7,
+    "design": 6,
+    "scienza": 9,
+    "natura": 4,
+    "notizie": 13,
+    "cultura": 4,
+    "curiosita": 3,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-22-pomeriggio",
    "slot": "pomeriggio",
