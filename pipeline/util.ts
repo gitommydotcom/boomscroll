@@ -192,10 +192,12 @@ export function strHash(s: string): number {
 }
 
 /**
- * Le fonti YouTube di questa edizione: un terzo dei canali a ogni edizione (ognuno una volta al giorno,
- * pubblicano al massimo un video al giorno), più quelli falliti nell'edizione precedente.
- * Meno richieste ravvicinate significa meno rifiuti da parte di YouTube.
+ * Le fonti YouTube di questa edizione: metà dei canali a turno, più quelli falliti nell'edizione precedente.
+ * Fino a una settantina di feed per edizione YouTube risponde sempre; oltre, comincia a rifiutare.
  */
-export function youtubeTurn<T extends { id: string; type: string }>(sources: T[], slotIndex: number, failedBefore: Set<string>): T[] {
-  return sources.filter((s) => s.type !== 'youtube' || strHash(s.id) % 3 === slotIndex || failedBefore.has(s.id));
+export function youtubeTurn<T extends { id: string; type: string }>(sources: T[], turn: number, failedBefore: Set<string>): T[] {
+  return sources.filter((s) => s.type !== 'youtube' || strHash(s.id) % 2 === turn % 2 || failedBefore.has(s.id));
 }
+
+/** Numero progressivo dell'edizione (tre al giorno): decide a chi tocca. */
+export const editionTurn = (date: string, slotIndex: number) => Math.round(Date.parse(`${date}T00:00:00Z`) / 86_400_000) * 3 + slotIndex;

@@ -75,7 +75,8 @@ const yt = (id: string, name: string, channelId: string, category: CategoryId, o
   kind: 'video',
   quality: o.quality ?? 0.8,
   max: 1,
-  maxAgeDays: o.maxAgeDays ?? 7,
+  // I video di divulgazione non scadono: basta che non siano già usciti (vedi recentIds, circa 40 giorni).
+  maxAgeDays: o.maxAgeDays ?? 21,
   about: o.about,
   home: `https://www.youtube.com/channel/${channelId}`,
   hasShorts: o.shorts,
@@ -90,7 +91,7 @@ export const YOUTUBE: SourceDef[] = [
   yt('numberphile', 'Numberphile', 'UCoxcjq-8xIDTYp3uz647V5A', 'scienza', { shorts: true, user: 'numberphile', about: 'Numeri e matematici, con carta marrone' }),
   yt('minutephysics', 'MinutePhysics', 'UCUHW94eEFW7hkUMVaZz4eDg', 'scienza', { shorts: true, user: 'minutephysics', maxAgeDays: 14, about: 'La fisica in pochi minuti, disegnata a mano' }),
   yt('pbsspacetime', 'PBS Space Time', 'UC7_gcs09iThXybpVgjHZ_7g', 'scienza', { quality: 0.85, about: 'Astrofisica e fisica teorica, senza semplificare troppo' }),
-  yt('scishow', 'SciShow', 'UCZYTClx2T1of7BRZ86-8fow', 'scienza', { shorts: true, user: 'scishow', quality: 0.75, maxAgeDays: 3, about: 'Notizie e curiosità scientifiche' }),
+  yt('scishow', 'SciShow', 'UCZYTClx2T1of7BRZ86-8fow', 'scienza', { shorts: true, user: 'scishow', quality: 0.75, maxAgeDays: 14, about: 'Notizie e curiosità scientifiche' }),
   yt('smartereveryday', 'Smarter Every Day', 'UC6107grRI4m0o2-emgoDnAA', 'scienza', { shorts: true, user: 'destinws2', maxAgeDays: 14, about: 'Un ingegnere curioso esplora come funzionano le cose' }),
   yt('stevemould', 'Steve Mould', 'UCEIwxahdLz7bap-VDs9h35A', 'scienza', { shorts: true, maxAgeDays: 14, about: 'Fenomeni fisici sorprendenti spiegati bene' }),
   yt('sixtysymbols', 'Sixty Symbols', 'UCvBqzzvUBLCs8Y7Axb-jZew', 'scienza', { user: 'sixtysymbols', maxAgeDays: 14, about: 'Fisici dell’Università di Nottingham' }),
@@ -194,7 +195,7 @@ export const YOUTUBE_SHORTS: SourceDef[] = YOUTUBE.filter((s) => s.hasShorts && 
   url: s.url!.replace('channel_id=UC', 'playlist_id=UUSH'),
   alt: [s.url!],
   max: 2,
-  maxAgeDays: 10,
+  maxAgeDays: 30,
 }));
 
 /** Abbreviazioni per le righe sotto. */

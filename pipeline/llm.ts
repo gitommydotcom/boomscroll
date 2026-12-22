@@ -1,4 +1,6 @@
 import { CATEGORY_IDS } from '../shared/categories';
+import { goodTitle, italianQuiz } from '../shared/clean';
+import { looksItalian } from '../shared/lang';
 import { repairTitle } from '../shared/titles';
 import { isHardLang, type CategoryId, type Quiz } from '../shared/types';
 import type { RawItem } from './fetchers';
@@ -18,6 +20,8 @@ export interface AiResult {
 const SYSTEM = `Sei il redattore di Boomscroll, un feed personale di qualità in italiano.
 Ricevi contenuti da fonti affidabili e per ciascuno restituisci dati in JSON.
 
+Tutti i testi che scrivi sono SEMPRE in italiano, anche se il contenuto è in un'altra lingua: mai in spagnolo o in inglese.
+
 Regole:
 - summary: 2-3 frasi in italiano, massimo 55 parole. Spiega in modo chiaro e preciso cosa c'è di interessante o utile. Usa solo le informazioni fornite: non inventare dati, nomi o cifre. Niente toni promozionali o clickbait, niente "questo articolo".
 - title_it: traduzione italiana fedele e naturale del titolo se lang non è "it", altrimenti null.
@@ -25,7 +29,7 @@ Regole:
 - tags: da 2 a 4 parole chiave in italiano, minuscole e specifiche (es. "fisica quantistica", non "scienza").
 - interest: intero da 1 a 5. 5 = idea, scoperta o storia sostanziosa e duratura; 3 = utile ma ordinaria; 1 = gossip, cronaca nera, promozione, contenuto vuoto o acchiappaclic.
 - category: solo se è presente "allowed_categories" scegli la più adatta tra quelle, altrimenti null.
-- quiz: una domanda di comprensione in italiano la cui risposta si trova nel tuo summary, con 3 opzioni brevi e plausibili e "answer" = indice (0-2) di quella corretta. Varia la posizione della risposta corretta. Per kind "chess" e "event" metti null.
+- quiz: {"domanda", "opzioni", "corretta"}. La domanda di comprensione è in italiano e la risposta si trova nel tuo summary; 3 opzioni brevi e plausibili, in italiano; "corretta" = indice (0-2) di quella giusta. Varia la posizione della risposta corretta. Per kind "chess" e "event" metti null.
 - word (solo per kind "word", altrimenti null): {"word": la parola o espressione del giorno, "definition_it": definizione in italiano, "example": frase d'esempio nella lingua originale, "example_it": la sua traduzione}. In questo caso il summary spiega in breve significato e origine.
 - kind "artwork": presenta l'opera (soggetto, autore, epoca, tecnica) usando i metadati; aggiungi contesto storico solo se certo e ben noto.
 - kind "poem": descrivi tema e tono della poesia senza riscriverla.
@@ -40,16 +44,18 @@ function pickString(x: unknown, max = 600): string | undefined {
 
 export function validate(raw: any, item: RawItem): AiResult | null {
   const summary = pickString(raw?.summary, 700);
-  if (!summary || summary.length < 20) return null;
+  if (!summary || summary.length < 20 || !looksItalian(summary)) return null;
   const tags = Array.isArray(raw.tags)
     ? raw.tags.filter((t: unknown) => typeof t === 'string' && t.length < 40).map((t: string) => t.toLowerCase().trim()).slice(0, 4)
     : [];
   const interest = Math.min(5, Math.max(1, Math.round(Number(raw.interest) || 3)));
   let quiz: Quiz | undefined;
-  const q = raw.quiz;
+  // Nomi italiani dei campi: con quelli inglesi il modello locale scriveva spesso le domande in spagnolo.
+  const q = raw.quiz && { q: raw.quiz.domanda ?? raw.quiz.q, options: raw.quiz.opzioni ?? raw.quiz.options, answer: raw.quiz.corretta ?? raw.quiz.answer };
   if (q && pickString(q.q) && Array.isArray(q.options) && q.options.length === 3 && q.options.every((o: unknown) => !!pickString(o, 200))) {
     const answer = Number(q.answer);
     if (answer >= 0 && answer <= 2) quiz = { q: q.q, options: q.options, answer };
+    if (!italianQuiz(quiz)) quiz = undefined;
   }
   const category = item.source.mixed && CATEGORY_IDS.includes(raw.category) && raw.category !== 'vicino' ? (raw.category as CategoryId) : undefined;
   let word: AiResult['word'];
@@ -62,10 +68,11 @@ export function validate(raw: any, item: RawItem): AiResult | null {
     };
   }
   const titleIt = item.lang !== 'it' ? repairTitle(pickString(raw.title_it, 200)) : undefined;
+  const excerptIt = isHardLang(item.lang) ? pickString(raw.excerpt_it, 600) : undefined;
   return {
     summary,
-    titleIt: titleIt && titleIt !== item.title ? titleIt : undefined,
-    excerptIt: isHardLang(item.lang) ? pickString(raw.excerpt_it, 600) : undefined,
+    titleIt: titleIt && titleIt !== item.title && goodTitle(titleIt, item.source.name) ? titleIt : undefined,
+    excerptIt: excerptIt && looksItalian(excerptIt) ? excerptIt : undefined,
     tags,
     interest,
     category,
@@ -75,19 +82,25 @@ export function validate(raw: any, item: RawItem): AiResult | null {
 }
 
 /** Errore che rende inutilizzabile un provider (chiave mancante, quota finita, servizio giù). */
-class ProviderDown extends Error {}
+export class ProviderDown extends Error {}
 
-interface Provider {
+/** Un compito per l'IA: le istruzioni e la forma della risposta (sempre { items: [...] }). */
+export interface AiTask {
+  system: string;
+  schema: object;
+}
+
+export interface Provider {
   name: string;
   /** Contenuti per richiesta. */
   batch: number;
   /** Pausa tra una richiesta e l'altra. */
   pauseMs: number;
-  complete(payload: unknown[]): Promise<any[]>;
+  complete(payload: unknown[], task: AiTask): Promise<any[]>;
 }
 
-const messages = (payload: unknown[]) => [
-  { role: 'system', content: SYSTEM },
+const messages = (payload: unknown[], task: AiTask) => [
+  { role: 'system', content: task.system },
   { role: 'user', content: JSON.stringify(payload) },
 ];
 
@@ -109,7 +122,7 @@ function openAiCompatible(name: string, url: string, key: string, models: string
     name,
     batch,
     pauseMs,
-    async complete(payload) {
+    async complete(payload, task) {
       for (let attempt = 0; attempt < 5; attempt++) {
         if (idx >= models.length) throw new ProviderDown('nessun modello disponibile');
         const res = await http(url, {
@@ -121,7 +134,7 @@ function openAiCompatible(name: string, url: string, key: string, models: string
             temperature: 0.3,
             max_tokens: 4000,
             response_format: { type: 'json_object' },
-            messages: messages(payload),
+            messages: messages(payload, task),
           }),
         });
         const text = await res.text();
@@ -161,7 +174,7 @@ function openAiCompatible(name: string, url: string, key: string, models: string
  * Schema JSON imposto al modello locale (i modelli piccoli altrimenti saltano dei campi).
  * Solo tipi semplici: una stringa vuota vale "nessun valore".
  */
-const str = { type: 'string' };
+export const str = { type: 'string' };
 const ITEMS_SCHEMA = {
   type: 'object',
   properties: {
@@ -179,8 +192,8 @@ const ITEMS_SCHEMA = {
           category: str,
           quiz: {
             type: 'object',
-            properties: { q: str, options: { type: 'array', items: str }, answer: { type: 'integer' } },
-            required: ['q', 'options', 'answer'],
+            properties: { domanda: str, opzioni: { type: 'array', items: str }, corretta: { type: 'integer' } },
+            required: ['domanda', 'opzioni', 'corretta'],
           },
           word: {
             type: 'object',
@@ -195,6 +208,8 @@ const ITEMS_SCHEMA = {
   required: ['items'],
 };
 
+const SUMMARY_TASK: AiTask = { system: SYSTEM, schema: ITEMS_SCHEMA };
+
 /** Modello open source che gira sul runner di GitHub Actions tramite Ollama. */
 function ollama(host: string, model: string): Provider {
   let consecutiveErrors = 0;
@@ -203,7 +218,7 @@ function ollama(host: string, model: string): Provider {
     name: `ollama/${model}`,
     batch: 3,
     pauseMs: 0,
-    async complete(payload) {
+    async complete(payload, task) {
       let res: Response;
       try {
         res = await http(`${host}/api/chat`, {
@@ -213,10 +228,10 @@ function ollama(host: string, model: string): Provider {
           body: JSON.stringify({
             model,
             stream: false,
-            format: useSchema ? ITEMS_SCHEMA : 'json',
+            format: useSchema ? task.schema : 'json',
             keep_alive: '30m',
             options: { temperature: 0.3, repeat_penalty: 1.15, num_ctx: 6144, num_predict: 1600 },
-            messages: messages(payload),
+            messages: messages(payload, task),
           }),
         });
       } catch (e) {
@@ -228,7 +243,7 @@ function ollama(host: string, model: string): Provider {
         if (useSchema && /schema|format|grammar/i.test(text)) {
           console.log(`  ↪️  schema non supportato, passo al JSON semplice: ${text}`);
           useSchema = false;
-          return this.complete(payload);
+          return this.complete(payload, task);
         }
         if (++consecutiveErrors >= 3) throw new ProviderDown(`HTTP ${res.status}: ${text}`);
         throw new Error(`HTTP ${res.status}: ${text}`);
@@ -242,7 +257,7 @@ function ollama(host: string, model: string): Provider {
   };
 }
 
-function providers(): Provider[] {
+export function providers(): Provider[] {
   const list: Provider[] = [];
   const env = process.env;
   if (env.GEMINI_API_KEY) {
@@ -292,52 +307,61 @@ export async function summarize(items: RawItem[]): Promise<AiRun> {
   const todo = [...items].sort((a, b) => need(b) - need(a) || b.source.quality - a.source.quality);
   const used = new Set<string>();
 
-  let i = 0;
-  while (i < todo.length && queue.length) {
-    if (Date.now() > deadline) {
-      console.log(`  ⏱️  tempo scaduto: ${todo.length - i} contenuti senza riassunto automatico`);
-      break;
-    }
-    const p = queue[0];
-    const batch = todo.slice(i, i + p.batch);
-    const payload = batch.map((it, k) => ({
-      id: `i${k}`,
-      kind: it.kind,
-      lang: it.lang,
-      source: it.source.name,
-      title: it.title,
-      text: it.text.slice(0, it.kind === 'poem' ? 1200 : 900),
-      ...(it.source.mixed ? { allowed_categories: CATEGORY_IDS.filter((c) => c !== 'vicino') } : {}),
-    }));
-    const started = Date.now();
-    try {
-      run.calls++;
-      const out = await p.complete(payload);
-      let ok = 0;
-      for (const r of out) {
-        const k = Number(String(r?.id ?? '').replace(/^i/, ''));
-        const item = batch[k];
-        if (!item) continue;
-        const v = validate(r, item);
-        if (v) {
-          run.results.set(item, v);
-          ok++;
+  const pass = async (list: RawItem[], size?: number) => {
+    let i = 0;
+    while (i < list.length && queue.length) {
+      if (Date.now() > deadline) {
+        console.log(`  ⏱️  tempo scaduto: ${list.length - i} contenuti senza riassunto automatico`);
+        break;
+      }
+      const p = queue[0];
+      const batch = list.slice(i, i + (size ?? p.batch));
+      const payload = batch.map((it, k) => ({
+        id: `i${k}`,
+        kind: it.kind,
+        lang: it.lang,
+        source: it.source.name,
+        title: it.title,
+        text: it.text.slice(0, it.kind === 'poem' ? 1200 : 900),
+        ...(it.source.mixed ? { allowed_categories: CATEGORY_IDS.filter((c) => c !== 'vicino') } : {}),
+      }));
+      const started = Date.now();
+      try {
+        run.calls++;
+        const out = await p.complete(payload, SUMMARY_TASK);
+        let ok = 0;
+        for (const r of out) {
+          const k = Number(String(r?.id ?? '').replace(/^i/, ''));
+          const item = batch[k];
+          if (!item) continue;
+          const v = validate(r, item);
+          if (v) {
+            run.results.set(item, v);
+            ok++;
+          }
         }
+        used.add(p.name);
+        console.log(`  🤖 ${p.name}: ${ok}/${batch.length} in ${((Date.now() - started) / 1000).toFixed(1)}s (${i + batch.length}/${list.length})`);
+        i += batch.length;
+        if (p.pauseMs) await sleep(p.pauseMs);
+      } catch (e) {
+        run.failures++;
+        if (e instanceof ProviderDown) {
+          console.log(`  ⚠️  ${p.name} non disponibile: ${(e as Error).message}`);
+          queue.shift();
+          continue;
+        }
+        console.log(`  ⚠️  ${p.name}: lotto saltato (${(e as Error).message})`);
+        i += batch.length;
       }
-      used.add(p.name);
-      console.log(`  🤖 ${p.name}: ${ok}/${batch.length} in ${((Date.now() - started) / 1000).toFixed(1)}s (${i + batch.length}/${todo.length})`);
-      i += batch.length;
-      if (p.pauseMs) await sleep(p.pauseMs);
-    } catch (e) {
-      run.failures++;
-      if (e instanceof ProviderDown) {
-        console.log(`  ⚠️  ${p.name} non disponibile: ${(e as Error).message}`);
-        queue.shift();
-        continue;
-      }
-      console.log(`  ⚠️  ${p.name}: lotto saltato (${(e as Error).message})`);
-      i += batch.length;
     }
+  };
+  await pass(todo);
+  // Seconda possibilità, uno alla volta: lotti interrotti e risposte vuote o in un'altra lingua.
+  const missing = todo.filter((it) => !run.results.has(it)).slice(0, 12);
+  if (missing.length && queue.length && Date.now() < deadline) {
+    console.log(`  🔁 riprovo ${missing.length} contenuti, uno alla volta`);
+    await pass(missing, 1);
   }
   run.model = [...used].join(' + ') || null;
   return run;

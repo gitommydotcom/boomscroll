@@ -8,12 +8,15 @@
 import { SLOTS, SLOT_LABEL, type Edition, type Item, type Slot, type SourceReport } from '../shared/types';
 import { enrich } from './enrich';
 import { illustrate } from './images';
+import { addIdeas, IdeaWriter } from './ideas';
+import { weeklyPercorso } from './percorsi';
+import { isoWeek } from '../src/lib/dates';
 import { fetchSource, type FetchContext, type RawItem } from './fetchers';
 import { summarize } from './llm';
 import { buildItem, dedupe, finalize, preselect } from './select';
 import { CITIES, LOCAL_SOURCES, SOURCES, YOUTUBE, YOUTUBE_SHORTS, type SourceDef } from './sources';
 import { readEdition, readIndex, recentIds, writeEdition } from './store';
-import { editionDate, mapLimit, seeded, sleep, youtubeTurn } from './util';
+import { editionDate, editionTurn, itemId, mapLimit, seeded, sleep, youtubeTurn } from './util';
 
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
@@ -42,9 +45,9 @@ async function main() {
   const every: SourceDef[] = [...SOURCES, ...YOUTUBE, ...YOUTUBE_SHORTS, ...LOCAL_SOURCES].filter((s) => !only || only.includes(s.id));
   const previous = index.latest ? await readEdition(index.latest) : null;
   const failedBefore = new Set((previous?.sources ?? []).filter((s) => !s.ok).map((s) => s.id));
-  const all = only ? every : youtubeTurn(every, SLOTS.indexOf(slot), failedBefore);
+  const all = only ? every : youtubeTurn(every, editionTurn(date, SLOTS.indexOf(slot)), failedBefore);
   const ytCount = all.filter((s) => s.type === 'youtube').length;
-  console.log(`📺 YouTube: ${ytCount} feed in questa edizione (un terzo dei canali, più ${[...failedBefore].filter((id) => id.startsWith('yt-')).length} da recuperare)`);
+  console.log(`📺 YouTube: ${ytCount} feed in questa edizione (metà dei canali, più ${[...failedBefore].filter((id) => id.startsWith('yt-')).length} da recuperare)`);
   const reports = new Map<string, SourceReport>();
   const fetchOne = async (src: SourceDef, retry = false) => {
     try {
@@ -78,6 +81,8 @@ async function main() {
   console.log(`🤖 IA: ${ai.results.size} riassunti, ${ai.calls} chiamate, ${ai.failures} errori (${ai.model ?? 'nessun modello'})`);
 
   const items = finalize(global.map((r) => buildItem(r, ai.results.get(r), now)));
+  const minutes = Number(process.env.BOOMSCROLL_IDEAS_MINUTES ?? 25);
+  await addIdeas(items, new Map(global.map((r) => [itemId(r.url), r])), new IdeaWriter(Date.now() + minutes * 60_000));
   const localByCity: Record<string, Item[]> = {};
   for (const city of CITIES) {
     localByCity[city.id] = local.filter((r) => r.source.city === city.id).map((r) => buildItem(r, ai.results.get(r), now));
@@ -111,6 +116,12 @@ async function main() {
   }
   await writeEdition(edition, index);
   console.log(`✅ Scritta public/data/editions/${id}.json`);
+  // Il percorso della settimana: se non riesce, l'edizione è già salva.
+  try {
+    await weeklyPercorso(isoWeek(date), date, new IdeaWriter(Date.now() + 15 * 60_000));
+  } catch (e) {
+    console.log(`⚠️  Percorso della settimana non creato: ${(e as Error).message}`);
+  }
 }
 
 main().catch((e) => {

@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { clipTitle, keepShort, puzzlePosition, type RawItem } from './fetchers';
+import { cleanItem } from '../shared/clean';
+import { looksItalian } from '../shared/lang';
+import { articleText, validateIdeas } from './ideas';
+import { THEMES } from './percorsi';
 import { validate } from './llm';
 import { parseFeed } from './rss';
 import { buildItem, dedupe, finalize, poemExcerpt, preselect } from './select';
 import { YOUTUBE, YOUTUBE_SHORTS, type SourceDef } from './sources';
-import { editionDate, htmlToText, normalizeUrl, truncate, youtubeTurn } from './util';
+import { editionDate, htmlToText, normalizeUrl, truncate, youtubeTurn, editionTurn } from './util';
 
 const src = (over: Partial<SourceDef> = {}): SourceDef => ({
   id: 'test',
@@ -242,11 +246,60 @@ describe('data dell\'edizione', () => {
 });
 
 describe('turni di YouTube', () => {
-  it('ogni canale una volta al giorno, più quelli falliti prima', () => {
-    const turns = [0, 1, 2].map((k) => youtubeTurn(YOUTUBE, k, new Set()));
-    expect(turns.reduce((n, t) => n + t.length, 0)).toBe(YOUTUBE.length);
-    for (const t of turns) expect(t.length).toBeLessThan(YOUTUBE.length * 0.5);
+  it('ogni canale un\'edizione sì e una no, più quelli falliti prima', () => {
+    const t0 = editionTurn('2026-12-22', 2);
+    // La sera di un giorno e la mattina dopo sono turni consecutivi.
+    expect(editionTurn('2026-12-23', 0)).toBe(t0 + 1);
+    const turns = [t0, t0 + 1].map((k) => youtubeTurn([...YOUTUBE, ...YOUTUBE_SHORTS], k, new Set()));
+    expect(turns[0].length + turns[1].length).toBe(YOUTUBE.length + YOUTUBE_SHORTS.length);
+    // Oltre la settantina di feed YouTube comincia a rifiutare.
+    for (const t of turns) expect(t.length).toBeLessThanOrEqual(75);
     const missing = YOUTUBE.find((s) => !turns[0].includes(s))!;
-    expect(youtubeTurn(YOUTUBE, 0, new Set([missing.id]))).toContain(missing);
+    expect(youtubeTurn(YOUTUBE, t0, new Set([missing.id]))).toContain(missing);
+  });
+});
+
+describe('lingua dei testi', () => {
+  it('riconosce l\'italiano e scarta lo spagnolo e l\'inglese', () => {
+    for (const t of ['Qual è l’obiettivo principale dello studio?', 'Chi ha realizzato l\'opera "Serenata"?', 'Cos\'è "El Niño" in realtà?', 'Mercurio', 'Figi estende lo stato di emergenza a causa di El Niño', 'Come The New Yorker racconta la città', 'Un re persiano · Un soldato romano · Il principe Ismaele'])
+      expect(looksItalian(t), t).toBe(true);
+    for (const t of ['¿Cuál es el tema de la corrección?', 'Qué sugiere la investigación sobre la gestión de la ira', 'What is the main goal of the study?', 'La Fiscalía Europea Investiga un Diputado y Exjefe de Vox', 'Quel est le but de cette étude sur les oiseaux'])
+      expect(looksItalian(t), t).toBe(false);
+  });
+  it('toglie quiz e titoli sbagliati, senza toccare il resto', () => {
+    const base = { ...buildItem(raw({ url: 'https://ex.org/q', kind: 'article' }), undefined, new Date()), sourceName: 'SMK · Galleria', titleIt: 'SMK · Galleria' };
+    const out = cleanItem({ ...base, quiz: { q: '¿Quién es?', options: ['Un rey', 'El príncipe', 'Un soldado'], answer: 1 } });
+    expect(out.quiz).toBeUndefined();
+    expect(out.titleIt).toBeUndefined();
+    const ok = { ...base, titleIt: 'Il principe Ismaele' };
+    expect(cleanItem(ok)).toBe(ok);
+  });
+});
+
+describe('idee', () => {
+  const source = 'I ricercatori hanno seguito 1.200 persone per 15 anni e hanno misurato la memoria dopo il sonno.';
+  const idea = (titolo: string, testo: string) => ({ titolo, testo });
+  const A = idea('Il sonno fissa i ricordi della giornata', 'Mentre dormiamo il cervello ripassa ciò che è successo e lo sposta in una memoria più stabile. Per questo studiare e poi dormire funziona meglio che restare svegli.');
+  const B = idea('Le interruzioni contano più delle ore', 'Svegliarsi spesso spezza le fasi in cui i ricordi si consolidano. Due persone che dormono lo stesso tempo possono ricordare in modo molto diverso.');
+  it('tiene le idee buone, in italiano e diverse tra loro', () => {
+    expect(validateIdeas([A, B, A], source).map((i) => i.title)).toEqual([A.titolo, B.titolo]);
+  });
+  it('scarta numeri inventati, altre lingue, titoli vuoti e frasi sull\'articolo', () => {
+    const bad = [
+      idea('Dormire poco fa dimenticare di più', `${A.testo} Succede nel 73% dei casi.`),
+      idea('El sueño fija los recuerdos del día', 'Mientras dormimos el cerebro repasa lo que ha pasado y lo guarda en una memoria más estable para el futuro de las personas.'),
+      idea('Conclusione', A.testo),
+      idea('Il sonno è utile per tutti', `L'articolo spiega che ${A.testo}`),
+      idea('Troppo corta per dire qualcosa', 'Dormire fa bene.'),
+    ];
+    expect(validateIdeas(bad, source)).toEqual([]);
+    expect(validateIdeas([idea(A.titolo, `${A.testo} Lo studio ha seguito 1200 persone.`)], source)).toHaveLength(1);
+  });
+  it('legge i paragrafi di un articolo senza menu e avvisi', () => {
+    const p = 'Un paragrafo abbastanza lungo da essere testo vero e proprio, non un menu.';
+    expect(articleText(`<nav><p>${p}</p></nav><article><p>${p}</p><p>Breve</p><p>Iscriviti alla newsletter per ricevere ogni settimana i nostri articoli.</p></article>`)).toBe(p);
+  });
+  it('i temi dei percorsi sono tutti diversi', () => {
+    expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
   });
 });

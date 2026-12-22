@@ -39,6 +39,34 @@ export interface Quiz {
   answer: number;
 }
 
+/** Una scheda con un'idea sola, ricavata da un contenuto. */
+export interface Idea {
+  title: string;
+  text: string;
+}
+
+/** Un percorso a tema: poche idee, da fonti diverse, con un inizio e una fine. */
+export interface Percorso {
+  /** Settimana ISO, es. "2026-W52". */
+  id: string;
+  theme: string;
+  title: string;
+  intro: string;
+  date: string;
+  steps: PercorsoStep[];
+}
+
+export interface PercorsoStep {
+  idea: Idea;
+  itemId: string;
+  title: string;
+  url: string;
+  sourceId: string;
+  sourceName: string;
+  category: CategoryId;
+  image?: string;
+}
+
 export interface WordData {
   word: string;
   lang: string;
@@ -96,6 +124,8 @@ export interface Item {
   /** true se il riassunto è stato scritto dall'IA. */
   ai: boolean;
   quiz?: Quiz;
+  /** Le idee principali, una per scheda (solo per i contenuti migliori). */
+  ideas?: Idea[];
   word?: WordData;
   chess?: ChessData;
   art?: ArtData;

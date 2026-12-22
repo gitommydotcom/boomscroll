@@ -3,6 +3,7 @@
  * e l'HTML di ogni blocco. L'impaginazione vera (colonne, pagine, riempimento)
  * la fa layout.js dentro Chromium, misurando il testo composto.
  */
+import { italianQuiz as isItalianQuiz } from '../shared/clean';
 import { categoryMeta } from '../shared/categories';
 import { repairTitle } from '../shared/titles';
 import { SLOT_LABEL, editionSlot, type CategoryId, type Edition, type Item } from '../shared/types';
@@ -41,7 +42,7 @@ const SPECIAL = new Set(['chess', 'word', 'poem', 'comic', 'video', 'event']);
 export const readable = (i: Item) => i.lang.startsWith('it') || (i.ai && !!i.summary);
 
 /** Domande del quiz scritte davvero in italiano. */
-const italianQuiz = (i: Item) => !!i.quiz && !/[¿¡]|\b(qué|cuál|cómo|los|las|und|der|die|les|des|what|which|the)\b/i.test(`${i.quiz.q} ${i.quiz.options.join(' ')}`);
+const italianQuiz = (i: Item) => isItalianQuiz(i.quiz);
 
 /** Sezione del giornale di un contenuto (per le brevi). */
 export const groupOf = (i: Item) => GROUPS.find((g) => g.cats.includes(i.category))?.id ?? 'curiosita';

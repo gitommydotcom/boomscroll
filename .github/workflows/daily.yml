@@ -34,7 +34,7 @@ concurrency:
 jobs:
   edition:
     runs-on: ubuntu-latest
-    timeout-minutes: 160
+    timeout-minutes: 200
     env:
       # Facoltativo: con una chiave gratuita di Google AI Studio i riassunti sono migliori e più veloci.
       HAS_GEMINI: ${{ secrets.GEMINI_API_KEY != '' }}
