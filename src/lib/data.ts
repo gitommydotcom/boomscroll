@@ -1,4 +1,5 @@
-import { editionId, type Edition, type EditionIndex, type Item } from '../../shared/types';
+import { cleanItem } from '../../shared/clean';
+import { editionId, type Edition, type EditionIndex, type Item, type Percorso } from '../../shared/types';
 
 const BASE = import.meta.env.BASE_URL;
 const cache = new Map<string, Promise<Edition | null>>();
@@ -21,6 +22,8 @@ export function fetchEdition(id: string, fresh = false): Promise<Edition | null>
   if (!p) {
     p = fetch(`${BASE}data/editions/${date}.json`, fresh ? { cache: 'no-cache' } : undefined)
       .then((r) => (r.ok ? (r.json() as Promise<Edition>) : null))
+      // Le edizioni passate possono avere quiz o titoli in un'altra lingua.
+      .then((e) => (e ? { ...e, items: e.items.map(cleanItem) } : null))
       .catch(() => null);
     cache.set(date, p);
     p.then((e) => {
@@ -88,3 +91,16 @@ export function fetchPrints(): Promise<Map<string, PrintEntry>> {
 }
 
 export const printUrl = (e: PrintEntry) => `${BASE}stampa/${e.file}`;
+
+let percorsi: Promise<Percorso[]> | null = null;
+
+/** I percorsi a tema, dal più recente (uno a settimana). */
+export function fetchPercorsi(): Promise<Percorso[]> {
+  percorsi ??= fetch(`${BASE}data/percorsi.json`, { cache: 'no-cache' })
+    .then((r) => (r.ok ? (r.json() as Promise<Percorso[]>) : []))
+    .catch(() => {
+      percorsi = null;
+      return [];
+    });
+  return percorsi;
+}

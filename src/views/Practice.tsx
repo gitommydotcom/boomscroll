@@ -8,9 +8,14 @@ import { fetchEdition, fetchIndex } from '../lib/data';
 import { addDays, shortDate, today } from '../lib/dates';
 import { DISTORTIONS, GRATITUDE_PROMPT, challengeFor, journalPromptFor } from '../lib/exercises';
 import { setState, useAppState, type Flashcard, type Habit, type JournalEntry } from '../lib/store';
+import { WeekPanel } from '../cards/Ideas';
+import { dueUnits, SESSION } from '../lib/ideas';
+import { Percorsi, PercorsoView, Review, useCurrentPercorso } from './Learn';
 import { ICON_NAMES, Icon, IconBack, IconCheck, IconPlus, IconTrash } from '../ui/icons';
 
 const TOOLS = [
+  { id: 'ripasso', icon: 'cycle', title: 'Ripasso', desc: 'Cinque idee al giorno, per ricordarle' },
+  { id: 'percorsi', icon: 'route', title: 'Percorsi', desc: 'Poche idee su un tema, uno a settimana' },
   { id: 'respiro', icon: 'wind', title: 'Respiro', desc: 'Un minuto di respirazione quadrata' },
   { id: 'diario', icon: 'notebook', title: 'Diario', desc: 'Una domanda al giorno' },
   { id: 'gratitudine', icon: 'sun', title: 'Gratitudine', desc: 'Tre cose belle di oggi' },
@@ -446,7 +451,8 @@ function ChessToday() {
   );
 }
 
-export function Practice({ tool }: { tool?: string }) {
+export function Practice({ tool, arg }: { tool?: string; arg?: string }) {
+  const percorso = useCurrentPercorso();
   const s = useAppState();
   const t = today();
   const doneToday = s.exercisesDone[t]?.length ?? 0;
@@ -454,8 +460,34 @@ export function Practice({ tool }: { tool?: string }) {
   const challenge = challengeFor(t);
   const challengeDone = (s.exercisesDone[t] ?? []).includes(`sfida:${challenge.title}`);
 
+  const due = Math.min(SESSION, dueUnits(s).length);
+
   let body;
   switch (tool) {
+    case 'ripasso':
+      body = (
+        <>
+          <Back title="Ripasso" />
+          <Review />
+        </>
+      );
+      break;
+    case 'percorsi':
+      body = arg ? (
+        <>
+          <a href="#/pratica" class="row muted" style={{ textDecoration: 'none', marginBottom: '8px' }}>
+            <IconBack size={18} /> Pratica
+          </a>
+          <PercorsoView id={arg} key={arg} />
+        </>
+      ) : (
+        <>
+          <Back title="Percorsi" />
+          <p class="page-sub">Uno a settimana: poche idee sullo stesso tema, da fonti diverse, con un inizio e una fine.</p>
+          <Percorsi />
+        </>
+      );
+      break;
     case 'respiro':
       body = (
         <>
@@ -493,8 +525,23 @@ export function Practice({ tool }: { tool?: string }) {
         <>
           <h1 class="page-title">Pratica</h1>
           <p class="page-sub">{doneToday ? `Oggi hai fatto ${doneToday} ${doneToday === 1 ? 'esercizio' : 'esercizi'}. Ottimo lavoro.` : 'Piccoli esercizi per crescere un po’ ogni giorno.'}</p>
+          <div style={{ marginBottom: '12px' }}>
+            <WeekPanel />
+          </div>
           <div class="tiles">
-            {dueCards > 0 ? (
+            {due > 0 ? (
+              <a class="tile hero" href="#/pratica/ripasso" style={{ textDecoration: 'none' }}>
+                <Icon name="cycle" size={26} />
+                <h3>{due === 1 ? 'Un’idea da ripassare' : `${due} idee da ripassare`}</h3>
+                <p>Prima provi a ricordare, poi giri la scheda. Due minuti.</p>
+              </a>
+            ) : percorso ? (
+              <a class="tile hero" href={`#/pratica/percorsi/${percorso.id}`} style={{ textDecoration: 'none' }}>
+                <Icon name="route" size={26} />
+                <h3>{percorso.title}</h3>
+                <p>Il percorso della settimana: {percorso.steps.length} idee.</p>
+              </a>
+            ) : dueCards > 0 ? (
               <a class="tile hero" href="#/pratica/flashcard" style={{ textDecoration: 'none' }}>
                 <Icon name="cards" size={26} />
                 <h3>{dueCards} parole da ripassare</h3>

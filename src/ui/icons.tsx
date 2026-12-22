@@ -364,6 +364,27 @@ const GLYPHS: Record<string, ComponentChildren> = {
       <path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
     </>
   ),
+  bulb: (
+    <>
+      <path d="M8.5 15.5A6.5 6.5 0 1 1 15.5 15.5c-.6.5-1 1.2-1 2v.5h-5v-.5c0-.8-.4-1.5-1-2Z" />
+      <path d="M10 21h4" />
+    </>
+  ),
+  folder: <path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V6.5Z" />,
+  route: (
+    <>
+      <circle cx="6" cy="18.5" r="2.5" />
+      <circle cx="18" cy="5.5" r="2.5" />
+      <path d="M8.5 18.5H16a3.5 3.5 0 0 0 0-7H8a3 3 0 0 1 0-6h7.5" />
+    </>
+  ),
+  headphones: (
+    <>
+      <path d="M4 15v-2.5a8 8 0 0 1 16 0V15" />
+      <rect x="3.5" y="14" width="4" height="6.5" rx="1.6" />
+      <rect x="16.5" y="14" width="4" height="6.5" rx="1.6" />
+    </>
+  ),
   bolt: <path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12l1-7.5Z" />,
   pause: <path d="M9 5v14M15 5v14" />,
   moon: <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />,
@@ -491,6 +512,24 @@ export const ICON_NAMES = Object.keys(GLYPHS);
 
 /** Icona minimal per nome; se il nome non esiste mostra un punto. */
 export const Icon = ({ name, ...p }: P & { name: string }) => <Svg {...p}>{GLYPHS[name] ?? dot(12, 12, 2)}</Svg>;
+
+export const IconPlayFill = (p: P) => (
+  <Svg {...p}>
+    <path d="M8 5v14l11-7L8 5Z" fill="currentColor" />
+  </Svg>
+);
+export const IconPause = (p: P) => (
+  <Svg {...p}>
+    <path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3" />
+  </Svg>
+);
+export const IconSkip = (p: P) => (
+  <Svg {...p}>
+    <path d="M6 6v12l8.5-6L6 6Z" fill="currentColor" />
+    <path d="M18 6v12" />
+  </Svg>
+);
+export const IconFolder = (p: P) => <Svg {...p}>{GLYPHS.folder}</Svg>;
 
 /* ── Icone dell'interfaccia social ──────────────────────────────────────── */
 

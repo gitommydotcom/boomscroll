@@ -44,7 +44,7 @@ export default defineConfig({
           },
           {
             // Prima la rete (un'edizione può essere rigenerata), la cache se sei offline.
-            urlPattern: ({ url }) => url.pathname.includes('/data/editions/'),
+            urlPattern: ({ url }) => url.pathname.includes('/data/editions/') || url.pathname.endsWith('/data/percorsi.json'),
             handler: 'NetworkFirst',
             options: { cacheName: 'bs-editions', networkTimeoutSeconds: 5, expiration: { maxEntries: 60 } },
           },

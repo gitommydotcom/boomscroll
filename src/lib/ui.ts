@@ -12,6 +12,10 @@ let notes: Item | null = null;
 /** Storie aperte: elenco dei gruppi e gruppo di partenza. */
 let stories: { groups: StoryGroup[]; start: number } | null = null;
 let activity = false;
+/** Idea aperta, modulo per scriverne una, scelta della raccolta. */
+let idea: string | null = null;
+let writing: WriteTarget | null = null;
+let collecting: CollectTarget | null = null;
 /** Id del contenuto il cui video è in riproduzione nel feed (uno solo alla volta). */
 let playing: string | null = null;
 /** Il video in riproduzione è partito da solo, senza audio. */
@@ -58,6 +62,33 @@ export const setActivityOpen = (open: boolean) => {
   emit();
 };
 
+export interface WriteTarget {
+  /** Id dell'idea da modificare. */
+  id?: string;
+  source?: string;
+  /** Raccolta in cui mettere l'idea nuova. */
+  collection?: string;
+}
+
+export interface CollectTarget {
+  /** "d:<idea>" o "i:<contenuto>". */
+  ref: string;
+  label: string;
+}
+
+export const openIdea = (id: string | null) => {
+  idea = id;
+  emit();
+};
+export const openWriter = (t: WriteTarget | null) => {
+  writing = t;
+  emit();
+};
+export const openCollect = (t: CollectTarget | null) => {
+  collecting = t;
+  emit();
+};
+
 export interface StoryGroup {
   key: string;
   label: string;
@@ -85,5 +116,5 @@ export function useUi() {
       listeners.delete(force);
     };
   }, []);
-  return { detail, menu, playing, muted, notes, stories, activity };
+  return { idea, writing, collecting, detail, menu, playing, muted, notes, stories, activity };
 }

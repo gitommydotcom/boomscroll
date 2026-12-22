@@ -21,6 +21,10 @@
 - Impara solo da *mi piace*, *non mi piace*, *salva*, *segui* e “meno di…”, mai dal tempo passato su un contenuto
 - Contenuti in qualsiasi lingua, con riassunto in italiano e traduzione per le lingue più difficili
 - Installabile come app (PWA), funziona offline, nessun account, nessun tracciamento
+- **Idee**: dai contenuti migliori, 2-4 schede da sfogliare e salvare una per una, sempre con la fonte; se ne possono anche scrivere di proprie
+- **Raccolte** di idee e contenuti, con note, ricerca ed esportazione in Markdown
+- **Ripasso** di cinque idee al giorno, a intervalli crescenti, e **percorsi** settimanali a tema
+- **Ascolto** con la voce del telefono (su iPhone può fermarsi a schermo bloccato)
 - Ogni edizione è anche **un giornale da stampare**: PDF A4 impaginato come un quotidiano di una volta
 
 ## Come funziona
@@ -47,6 +51,13 @@ La pipeline usa il primo servizio disponibile:
 3. **Un modello open source sul runner di Actions** (Gemma 3 4B via Ollama): nessuna chiave, nessuna registrazione. Più lento (circa 100 minuti per un centinaio di contenuti), qualità discreta. Riassume prima le lingue difficili, poi le altre lingue straniere, per ultimi i contenuti in italiano (che restano leggibili anche senza).
 
 Se nessuno risponde, l'edizione esce lo stesso con gli estratti delle fonti.
+
+### Idee e percorsi
+
+- `pipeline/ideas.ts` rilegge il testo di circa 20 contenuti per edizione e ne ricava le idee. Le scarta se non sono in italiano, se si ripetono o se contengono numeri che nel testo non ci sono. Se il testo è troppo corto resta solo il riassunto. Il tempo massimo è `BOOMSCROLL_IDEAS_MINUTES` (25).
+- `pipeline/percorsi.ts` crea un percorso a settimana dall'archivio, su uno dei temi elencati nel file: 5-6 idee, una per fonte. Finisce in `public/data/percorsi.json`.
+- `shared/lang.ts` e `shared/clean.ts` tolgono quiz e titoli in un'altra lingua, anche dalle edizioni già uscite.
+- Idee salvate, raccolte, note e ripassi stanno solo sul dispositivo (`src/lib/ideas.ts`).
 
 ## Il giornale da stampare
 

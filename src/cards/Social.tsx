@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { SLOT_LABEL, editionId, editionSlot, type Edition, type EditionIndex, type Item } from '../../shared/types';
+import { SLOT_LABEL, editionId, editionSlot, type Edition, type EditionIndex, type Item, type Percorso } from '../../shared/types';
 import { account } from '../lib/accounts';
 import { addNote, react, removeNote } from '../lib/actions';
-import { fetchEdition, fetchIndex } from '../lib/data';
+import { fetchEdition, fetchIndex, fetchPercorsi } from '../lib/data';
 import { ago, isoWeek, longDate, today } from '../lib/dates';
 import { challengeFor } from '../lib/exercises';
+import { dueUnits, SESSION } from '../lib/ideas';
 import { buildStories } from '../lib/stories';
 import { getState, setState, useAppState } from '../lib/store';
 import { closeNotes, closeStories, openDetail, openStories, setActivityOpen, useUi, type StoryGroup } from '../lib/ui';
@@ -265,13 +266,13 @@ interface Notif {
 /** Gli avvisi dell'app: tutti calcolati sul telefono, nessuna notifica push. */
 export function useActivity(): { list: Notif[]; unseen: number } {
   const s = useAppState();
-  const [data, setData] = useState<{ index: EditionIndex; edition: Edition } | null>(null);
+  const [data, setData] = useState<{ index: EditionIndex; edition: Edition; percorso?: Percorso } | null>(null);
   useEffect(() => {
     const load = () =>
       fetchIndex().then(async (index) => {
         if (!index?.latest) return;
         const edition = await fetchEdition(index.latest);
-        if (edition) setData({ index, edition });
+        if (edition) setData({ index, edition, percorso: (await fetchPercorsi())[0] });
       });
     load();
     const on = () => document.visibilityState === 'visible' && load();
@@ -306,14 +307,15 @@ export function useActivity(): { list: Notif[]; unseen: number } {
     }
     const due = Object.values(s.cards).filter((c) => c.due <= t).length;
     if (due) out.push({ key: `fc:${t}`, icon: 'cards', text: `${due} ${due === 1 ? 'parola' : 'parole'} da ripassare: bastano due minuti.`, href: '#/pratica/flashcard' });
-    const recall = Object.values(s.saved).find((e) => e.review && e.review.next <= t);
-    if (recall) out.push({ key: `rc:${recall.item.id}:${t}`, icon: 'cycle', item: recall.item, text: `Ti ricordi? “${titles(recall.item, s.settings.summaryMode).main}”` });
+    const recall = Math.min(SESSION, dueUnits(s, t).length);
+    if (recall) out.push({ key: `rc:${t}`, icon: 'cycle', text: recall === 1 ? 'Un’idea da ripassare: basta un minuto.' : `${recall} idee da ripassare: bastano due minuti.`, href: '#/pratica/ripasso' });
+    if (data?.percorso && !s.percorsi[data.percorso.id]?.done) out.push({ key: `pc:${data.percorso.id}`, icon: 'route', text: `Il percorso della settimana: ${data.percorso.title}`, sub: data.percorso.intro, href: `#/pratica/percorsi/${data.percorso.id}` });
     const ch = challengeFor(t);
     if (!(s.exercisesDone[t] ?? []).includes(`sfida:${ch.title}`)) out.push({ key: `sf:${t}`, icon: 'bolt', text: `Sfida di oggi: ${ch.title}`, sub: ch.text, href: '#/pratica' });
     const dow = new Date().getDay();
     if (dow === 0 || dow === 1) out.push({ key: `wk:${isoWeek(t)}`, icon: 'calendar', text: 'Il riepilogo della tua settimana è pronto.', href: '#/tu' });
     return out;
-  }, [data, s.follows, s.cards, s.saved, s.quizDone, s.exercisesDone, s.settings.summaryMode]);
+  }, [data, s.follows, s.cards, s.saved, s.ideas, s.percorsi, s.quizDone, s.exercisesDone, s.settings.summaryMode]);
 
   const seen = new Set(s.activitySeen);
   return { list, unseen: list.filter((n) => !seen.has(n.key)).length };

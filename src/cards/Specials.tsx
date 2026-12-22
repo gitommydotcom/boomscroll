@@ -2,14 +2,15 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { categoryMeta } from '../../shared/categories';
 import type { Item } from '../../shared/types';
 import { account } from '../lib/accounts';
-import { exerciseDone, reviewAnswer, toggleFollow } from '../lib/actions';
-import { addDays, isoWeek, shortDate, today } from '../lib/dates';
+import { exerciseDone, toggleFollow } from '../lib/actions';
+import { addDays, isoWeek, today } from '../lib/dates';
 import { GRATITUDE_PROMPT, type FeedExercise } from '../lib/exercises';
-import { bumpStats, emptyDay, setState, updateSettings, useAppState, type DayStats, type SavedEntry } from '../lib/store';
+import { bumpStats, emptyDay, setState, updateSettings, useAppState, type DayStats } from '../lib/store';
 import { Avatar } from '../ui/Avatar';
-import { openDetail } from '../lib/ui';
 import { Icon, IconCheck } from '../ui/icons';
 import { BoxBreath, DoneNote } from './Interactions';
+import { ListenButton } from './Ideas';
+import type { Track } from '../lib/speech';
 import { PrintLink } from './PrintLink';
 
 /* ── Respiro ────────────────────────────────────────────────────────────── */
@@ -191,47 +192,6 @@ export function QuizCard({ items, date, exclude }: { items: Item[]; date: string
   );
 }
 
-/* ── Ti ricordi? ────────────────────────────────────────────────────────── */
-
-export function RecallCard({ entry }: { entry: SavedEntry }) {
-  const [answered, setAnswered] = useState<string | null>(null);
-  const item = entry.item;
-  const answer = (a: 'remember' | 'again' | 'stop') => {
-    reviewAnswer(item.id, a);
-    setAnswered(a);
-    if (a === 'again') openDetail(item);
-  };
-  return (
-    <section class="special">
-      <div class="kicker">
-        <Icon name="cycle" size={15} /> Ti ricordi questo?
-      </div>
-      <p class="muted small" style={{ margin: '4px 0 0' }}>
-        Salvato il {shortDate(entry.savedAt.slice(0, 10))} · {categoryMeta(item.category).label}
-      </p>
-      <h2>{item.titleIt ?? item.title}</h2>
-      {answered ? (
-        <p>{answered === 'remember' ? 'Ottimo, tornerà più avanti.' : answered === 'stop' ? 'Ok, niente più ripassi per questo.' : 'Riletto: tornerà tra pochi giorni.'}</p>
-      ) : (
-        <>
-          <p>Prova a ricordare il punto principale, poi controlla.</p>
-          <div class="row" style={{ flexWrap: 'wrap' }}>
-            <button class="btn" onClick={() => answer('remember')}>
-              Me lo ricordo
-            </button>
-            <button class="btn ghost" onClick={() => answer('again')}>
-              Rileggi
-            </button>
-            <button class="btn ghost small" onClick={() => answer('stop')}>
-              Basta ripassi
-            </button>
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
-
 /* ── Riepiloghi ─────────────────────────────────────────────────────────── */
 
 export function sumDays(stats: Record<string, DayStats>, from: string, days: number): DayStats {
@@ -246,6 +206,7 @@ export function sumDays(stats: Record<string, DayStats>, from: string, days: num
     out.quizTotal += d.quizTotal;
     out.exercises += d.exercises;
     out.words += d.words;
+    out.ideas = (out.ideas ?? 0) + (d.ideas ?? 0);
     out.seconds += d.seconds;
     for (const [k, v] of Object.entries(d.cats)) out.cats[k] = (out.cats[k] ?? 0) + v;
   }
@@ -317,7 +278,7 @@ export function WeekCard() {
   );
 }
 
-export function EndCard({ date, name, next, onMore, isToday }: { date: string; name: string; next: string; onMore: () => void; isToday: boolean }) {
+export function EndCard({ date, name, next, onMore, isToday, tracks }: { date: string; name: string; next: string; onMore: () => void; isToday: boolean; tracks: () => Track[] }) {
   const s = useAppState();
   const d = s.stats[today()] ?? emptyDay();
   useEffect(() => {
@@ -349,6 +310,7 @@ export function EndCard({ date, name, next, onMore, isToday }: { date: string; n
       </p>
       <div class="stack" style={{ gap: '8px' }}>
         <PrintLink id={date} block />
+        <ListenButton name={name} label="Ascolta l’edizione" tracks={tracks} block small={false} />
       </div>
       <button class="btn ghost block" style={{ marginTop: '8px' }} onClick={onMore}>
         Continua con gli approfondimenti

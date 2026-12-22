@@ -1,6 +1,7 @@
 import type { Item } from '../../shared/types';
 import { addDays, daysBetween, today } from './dates';
 import { applySignal, decay, type Signal } from './ranking';
+import { dropRef } from './ideas';
 import { bumpStats, getState, setState, type Flashcard, type Reaction } from './store';
 
 let toastFn: (msg: string) => void = () => {};
@@ -46,8 +47,12 @@ export function toggleSave(item: Item) {
   signal(item, 'save', was ? -1 : 1);
   setState((s) => {
     const saved = { ...s.saved };
-    if (was) delete saved[item.id];
-    else saved[item.id] = { item, savedAt: new Date().toISOString(), review: { next: addDays(today(), 7), step: 0 } };
+    // Togliendolo dai salvati esce anche dalle raccolte.
+    if (was) {
+      delete saved[item.id];
+      return { saved, collections: dropRef(s.collections, `i:${item.id}`) };
+    }
+    saved[item.id] = { item, savedAt: new Date().toISOString(), review: { next: addDays(today(), 7), step: 0 } };
     return { saved };
   });
   if (!was) {
@@ -77,22 +82,6 @@ export function markSeen(item: Item) {
   const t = today();
   setState((st) => ({ seen: { ...st.seen, [item.id]: t } }));
   bumpStats((d) => ({ seen: d.seen + 1, cats: { ...d.cats, [item.category]: (d.cats[item.category] ?? 0) + 1 } }));
-}
-
-const REVIEW_STEPS = [7, 21, 60, 180];
-
-export function reviewAnswer(id: string, answer: 'remember' | 'again' | 'stop') {
-  setState((s) => {
-    const entry = s.saved[id];
-    if (!entry) return {};
-    let review = entry.review;
-    if (answer === 'stop' || !review) review = null;
-    else if (answer === 'remember') {
-      const step = review.step + 1;
-      review = step >= REVIEW_STEPS.length ? null : { step, next: addDays(today(), REVIEW_STEPS[step]) };
-    } else review = { step: review.step, next: addDays(today(), 3) };
-    return { saved: { ...s.saved, [id]: { ...entry, review } } };
-  });
 }
 
 export function addFlashcard(item: Item) {

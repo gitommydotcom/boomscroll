@@ -1,3 +1,4 @@
+import { CollectionsTab, IdeasTab } from './Collections';
 import { useEffect, useState } from 'preact/hooks';
 import { CATEGORIES } from '../../shared/categories';
 import { editionSlot, type Edition } from '../../shared/types';
@@ -295,6 +296,23 @@ export function Settings() {
           <Switch on={st.summaryMode === 'original'} onChange={(v) => updateSettings({ summaryMode: v ? 'original' : 'it' })} label="Modalità Allenami" />
         </div>
 
+        <h2 class="section-title">Idee</h2>
+        <div class="setting">
+          <span>
+            Obiettivo del giorno
+            <br />
+            <span class="muted small">Idee salvate, scritte o ripassate</span>
+          </span>
+          <select value={st.ideaGoal} onChange={(e) => updateSettings({ ideaGoal: Number(e.currentTarget.value) })}>
+            <option value={0}>Nessuno</option>
+            {[1, 3, 5, 10].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <h2 class="section-title">Clip</h2>
         <div class="setting">
           <span>
@@ -478,7 +496,8 @@ export function Profile({ tab }: { tab?: string }) {
   const s = useAppState();
   if (tab === 'impostazioni') return <Settings />;
   if (tab === 'seguiti') return <Following />;
-  const current = tab === 'note' || tab === 'archivio' ? tab : 'salvati';
+  const current = tab === 'note' || tab === 'archivio' || tab === 'idee' || tab === 'raccolte' ? tab : 'salvati';
+  const nIdeas = Object.keys(s.ideas).length;
   const name = s.settings.name || 'Tu';
   const read = Object.values(s.stats).reduce((n, d) => n + d.seen, 0);
   const saved = Object.values(s.saved).sort((a, b) => b.savedAt.localeCompare(a.savedAt));
@@ -511,6 +530,10 @@ export function Profile({ tab }: { tab?: string }) {
             <span>
               <b>{saved.length}</b>salvati
             </span>
+            <a href="#/tu/idee">
+              <b>{nIdeas}</b>
+              {nIdeas === 1 ? 'idea' : 'idee'}
+            </a>
             <a href="#/tu/seguiti">
               <b>{Object.keys(s.follows).length}</b>seguiti
             </a>
@@ -543,6 +566,12 @@ export function Profile({ tab }: { tab?: string }) {
           <a role="tab" href="#/tu/salvati" aria-selected={current === 'salvati'} aria-label="Salvati">
             <IconGrid size={22} />
           </a>
+          <a role="tab" href="#/tu/idee" aria-selected={current === 'idee'} aria-label="Idee">
+            <Icon name="bulb" size={22} />
+          </a>
+          <a role="tab" href="#/tu/raccolte" aria-selected={current === 'raccolte'} aria-label="Raccolte">
+            <Icon name="folder" size={22} />
+          </a>
           <a role="tab" href="#/tu/note" aria-selected={current === 'note'} aria-label="Note">
             <Icon name="bubble" size={22} />
           </a>
@@ -568,6 +597,8 @@ export function Profile({ tab }: { tab?: string }) {
               <p>Tocca il segnalibro su un contenuto per ritrovarlo qui.</p>
             </div>
           ))}
+        {current === 'idee' && <IdeasTab />}
+        {current === 'raccolte' && <CollectionsTab />}
         {current === 'note' &&
           (withNotes.length ? (
             withNotes.map(({ entry, list }) => <MiniRow key={entry.item.id} item={entry.item} note={`Tu: ${list[list.length - 1].text}`} />)

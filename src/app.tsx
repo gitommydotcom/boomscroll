@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'preact/hooks';
+import { IdeaSheets } from './cards/Ideas';
 import { ItemSheets } from './cards/ItemDetail';
 import { dailyDecay, onToast } from './lib/actions';
 import { isAfter } from './lib/dates';
 import { bumpStats, flush, useAppState } from './lib/store';
 import { SocialLayers } from './cards/Social';
 import { IconClip, IconHome, IconLeaf, IconSearch, IconUser } from './ui/icons';
+import { MiniPlayer } from './ui/MiniPlayer';
+import { CollectionPage } from './views/Collections';
 import { Clips } from './views/Clips';
 import { Explore, SourceProfile, TagPage } from './views/Explore';
 import { Library } from './views/Library';
@@ -23,7 +26,7 @@ const ROUTES = [
 ] as const;
 
 /** Pagine senza voce propria nella barra: quale voce resta evidenziata. */
-const NAV_OF: Record<string, string> = { fonte: 'esplora', tag: 'esplora', vicino: 'esplora', libreria: 'tu' };
+const NAV_OF: Record<string, string> = { fonte: 'esplora', tag: 'esplora', vicino: 'esplora', libreria: 'tu', raccolta: 'tu' };
 
 function useRoute(): string[] {
   const parse = () => (location.hash.replace(/^#\/?/, '') || 'oggi').split('/');
@@ -100,10 +103,13 @@ export function App() {
       content = <Clips start={route[1]} key={route[1]} />;
       break;
     case 'pratica':
-      content = <Practice tool={route[1]} />;
+      content = <Practice tool={route[1]} arg={route[2]} />;
       break;
     case 'libreria':
       content = <Library tab={route[1]} date={route[2]} />;
+      break;
+    case 'raccolta':
+      content = <CollectionPage id={route[1] ?? ''} key={route[1]} />;
       break;
     case 'esplora':
       content = <Explore cat={route[1]} key={route[1]} />;
@@ -134,6 +140,8 @@ export function App() {
       </nav>
       <ItemSheets />
       <SocialLayers />
+      <IdeaSheets />
+      <MiniPlayer />
       {toast && (
         <div class="toast" role="status">
           {toast}

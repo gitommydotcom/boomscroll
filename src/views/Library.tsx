@@ -1,3 +1,7 @@
+import { itemTracks } from '../lib/speech';
+import { IdeaRow, ListenButton } from '../cards/Ideas';
+import { searchContent } from '../lib/ideas';
+import { SearchBox } from './Collections';
 import { PrintLink } from '../cards/PrintLink';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { CATEGORIES, categoryMeta } from '../../shared/categories';
@@ -7,7 +11,7 @@ import { fetchEdition, fetchIndex } from '../lib/data';
 import { longDate, shortDate } from '../lib/dates';
 import { composeEdition } from '../lib/ranking';
 import { getState, useAppState } from '../lib/store';
-import { Icon, IconBack, IconSearch } from '../ui/icons';
+import { Icon, IconBack } from '../ui/icons';
 
 function Saved() {
   const s = useAppState();
@@ -15,13 +19,9 @@ function Saved() {
   const [cat, setCat] = useState<CategoryId | null>(null);
   const all = Object.values(s.saved).sort((a, b) => b.savedAt.localeCompare(a.savedAt));
   const cats = [...new Set(all.map((e) => e.item.category))];
-  const needle = q.trim().toLowerCase();
-  const list = all.filter(
-    (e) =>
-      (!cat || e.item.category === cat) &&
-      (!needle ||
-        [e.item.title, e.item.titleIt, e.item.summary, e.item.sourceName, ...e.item.tags].some((x) => x?.toLowerCase().includes(needle))),
-  );
+  // Cercando compaiono anche le idee.
+  const found = searchContent({ entries: all.filter((e) => !cat || e.item.category === cat), ideas: q.trim() ? Object.values(s.ideas) : [] }, q, s.notes);
+  const list = found.entries;
 
   if (!all.length) {
     return (
@@ -33,13 +33,7 @@ function Saved() {
   }
   return (
     <>
-      <label class="row" style={{ position: 'relative' }}>
-        <span class="sr-only">Cerca nei salvati</span>
-        <span style={{ position: 'absolute', left: '12px', color: 'var(--ink-3)', display: 'flex' }}>
-          <IconSearch size={18} />
-        </span>
-        <input type="search" value={q} onInput={(e) => setQ(e.currentTarget.value)} placeholder="Cerca nei salvati" style={{ paddingLeft: '38px' }} />
-      </label>
+      <SearchBox value={q} onChange={setQ} label="Cerca nei salvati" />
       {cats.length > 1 && (
         <div class="chips scroll" style={{ marginTop: '12px' }}>
           <button class="chip" aria-pressed={!cat} onClick={() => setCat(null)}>
@@ -56,7 +50,11 @@ function Saved() {
         {list.map((e) => (
           <MiniRow key={e.item.id} item={e.item} note={`${e.item.sourceName} · salvato il ${shortDate(e.savedAt.slice(0, 10))}`} />
         ))}
-        {!list.length && <p class="muted">Nessun risultato.</p>}
+        {found.ideas.length > 0 && <h2 class="section-title">Tra le idee</h2>}
+        {found.ideas.map((i) => (
+          <IdeaRow key={i.id} idea={i} />
+        ))}
+        {!list.length && !found.ideas.length && <p class="muted">Nessun risultato.</p>}
       </div>
     </>
   );
@@ -126,8 +124,9 @@ function EditionView({ date }: { date: string }) {
       {edition && (
         <>
           <p class="page-sub">{edition.items.length} contenuti da {new Set(edition.items.map((i) => i.sourceId)).size} fonti</p>
-          <div style={{ marginBottom: '12px' }}>
+          <div class="row" style={{ marginBottom: '12px', flexWrap: 'wrap' }}>
             <PrintLink id={date} />
+            <ListenButton name={longDate(edition.date)} tracks={() => itemTracks(list)} />
           </div>
           <div class="chips scroll">
             <button class="chip" aria-pressed={!cat} onClick={() => setCat(null)}>

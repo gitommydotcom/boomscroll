@@ -3,15 +3,25 @@ import { categoryMeta } from '../../shared/categories';
 import { isHardLang, type Item } from '../../shared/types';
 import { addFlashcard, lessOf, react, share, toggleFollow } from '../lib/actions';
 import { explain } from '../lib/ranking';
-import { useAppState } from '../lib/store';
-import { closeDetail, closeMenu, openNotes, stopVideo, useUi } from '../lib/ui';
+import { itemTitle } from '../lib/ideas';
+import { getState, useAppState } from '../lib/store';
+import { closeDetail, closeMenu, openCollect, openNotes, stopVideo, useUi } from '../lib/ui';
 import { Avatar } from '../ui/Avatar';
-import { IconComment, IconExternal, IconInfo, IconMute, IconPlay, IconShare, IconThumbDown, IconTranslate, IconUser, IconUserPlus } from '../ui/icons';
+import { IconComment, IconExternal, IconFolder, IconInfo, IconMute, IconPlay, IconShare, IconThumbDown, IconTranslate, IconUser, IconUserPlus } from '../ui/icons';
 import { Sheet } from '../ui/Sheet';
+import { toggleSave } from '../lib/actions';
+import { itemTracks } from '../lib/speech';
 import { ChessPuzzle } from './Chess';
+import { ItemIdeas, ListenButton } from './Ideas';
 import { Actions, SourceName, Tags, statsLine } from './ItemCards';
 import { embedUrl, useYtThumb } from './Video';
 import { CatTag, langName, metaBits, titles } from './common';
+
+/** Salva il contenuto, se serve, e apre la scelta della raccolta. */
+function collectItem(item: Item) {
+  if (!getState().saved[item.id]) toggleSave(item);
+  openCollect({ ref: `i:${item.id}`, label: itemTitle(item) });
+}
 
 function Why({ item, explored }: { item: Item; explored?: boolean }) {
   const s = useAppState();
@@ -132,6 +142,8 @@ function Detail({ item, explored }: { item: Item; explored?: boolean }) {
         <p class="detail-summary">{item.summary}</p>
       )}
 
+      <ItemIdeas item={item} />
+
       {item.kind === 'poem' && item.excerpt && (
         <div class="quote poem">
           {item.excerpt}
@@ -166,7 +178,11 @@ function Detail({ item, explored }: { item: Item; explored?: boolean }) {
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <Actions item={item} explored={explored} />
       </div>
-      <div style={{ marginTop: '12px' }}>
+      <div class="row" style={{ marginTop: '12px', flexWrap: 'wrap' }}>
+        {itemTracks([item]).length > 0 && <ListenButton name={item.sourceName} tracks={() => itemTracks([item])} />}
+        <button class="btn ghost small" onClick={() => collectItem(item)}>
+          <IconFolder size={18} /> Raccolta
+        </button>
         {why ? (
           <Why item={item} explored={explored} />
         ) : (
@@ -205,6 +221,9 @@ function Menu({ item, explored }: { item: Item; explored?: boolean }) {
       </a>
       <button onClick={act(() => toggleFollow(`s:${item.sourceId}`, item.sourceName))}>
         <IconUserPlus /> {following ? `Non seguire più ${item.sourceName}` : `Segui ${item.sourceName}`}
+      </button>
+      <button onClick={act(() => collectItem(item))}>
+        <IconFolder /> Aggiungi a una raccolta
       </button>
       <button onClick={act(() => openNotes(item))}>
         <IconComment /> Aggiungi una nota

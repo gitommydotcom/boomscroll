@@ -1,5 +1,6 @@
 import { createStore, get, set } from 'idb-keyval';
 import { useEffect, useState } from 'preact/hooks';
+import { cleanItem } from '../../shared/clean';
 import type { Item } from '../../shared/types';
 import { today } from './dates';
 
@@ -35,6 +36,10 @@ export interface Settings {
   clipRound: number;
   clipRounds: number;
   clipSound: boolean;
+  /** Idee al giorno da tenere (salvate, scritte o ripassate). 0 = nessun obiettivo. */
+  ideaGoal: number;
+  /** Velocità della voce. */
+  voiceRate: number;
 }
 
 /** Il limite delle clip di oggi: clip viste nel giro in corso e giri completati. */
@@ -62,7 +67,40 @@ export interface SavedEntry {
   review: { next: string; step: number } | null;
 }
 
+export interface Review {
+  next: string;
+  step: number;
+}
+
+/** Un'idea tenuta: da un contenuto, da un percorso oppure scritta da te. */
+export interface SavedIdea {
+  id: string;
+  title: string;
+  text: string;
+  /** Scritta da te. */
+  own?: boolean;
+  /** Da dove viene: nome della fonte, o quello che scrivi tu (un libro, una conversazione…). */
+  source: string;
+  sourceId?: string;
+  url?: string;
+  /** Titolo del contenuto da cui è presa. */
+  from?: string;
+  note?: string;
+  savedAt: string;
+  review: Review | null;
+}
+
+/** Una raccolta: riferimenti a idee ("d:<id>") e contenuti salvati ("i:<id>"), dal più recente. */
+export interface Collection {
+  id: string;
+  name: string;
+  created: string;
+  refs: string[];
+}
+
 export interface DayStats {
+  /** Idee salvate, scritte o ripassate (assente nei giorni più vecchi). */
+  ideas?: number;
   seen: number;
   cats: Record<string, number>;
   likes: number;
@@ -143,6 +181,10 @@ export interface State {
   clips: ClipDay;
   /** Come ti senti: le risposte al check-in del feed (solo sul telefono). */
   moods: Mood[];
+  ideas: Record<string, SavedIdea>;
+  collections: Collection[];
+  /** Percorsi iniziati: a che idea sei arrivato, e quando l'hai finito. */
+  percorsi: Record<string, { step: number; done?: string }>;
 }
 
 export const DEFAULT_CITY: City = { name: "L'Aquila", lat: 42.3498, lon: 13.3995, id: 'laquila' };
@@ -164,6 +206,8 @@ export const DEFAULT_STATE: State = {
     clipRound: 8,
     clipRounds: 3,
     clipSound: false,
+    ideaGoal: 3,
+    voiceRate: 1,
   },
   weights: {},
   weightsDay: '',
@@ -186,6 +230,9 @@ export const DEFAULT_STATE: State = {
   since: '',
   clips: { date: '', inRound: 0, rounds: 0 },
   moods: [],
+  ideas: {},
+  collections: [],
+  percorsi: {},
 };
 
 const idb = createStore('boomscroll', 'kv');
@@ -244,7 +291,9 @@ function prune(s: State): State {
       .slice(0, 10),
   );
   const storiesSeen = Object.fromEntries(Object.entries(s.storiesSeen).filter(([, d]) => d >= cutoff));
-  return { ...s, seen, orders, storiesSeen, activitySeen: s.activitySeen.slice(-300), moods: s.moods.slice(-200), since: s.since || today() };
+  // I contenuti salvati prima dei controlli sulla lingua possono avere quiz o titoli sbagliati.
+  const saved = Object.fromEntries(Object.entries(s.saved).map(([id, e]) => [id, { ...e, item: cleanItem(e.item) }]));
+  return { ...s, saved, seen, orders, storiesSeen, activitySeen: s.activitySeen.slice(-300), moods: s.moods.slice(-200), since: s.since || today() };
 }
 
 export async function loadState(): Promise<void> {
@@ -285,6 +334,7 @@ export const emptyDay = (): DayStats => ({
   quizTotal: 0,
   exercises: 0,
   words: 0,
+  ideas: 0,
   seconds: 0,
 });
 

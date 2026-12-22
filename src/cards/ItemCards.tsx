@@ -21,6 +21,7 @@ import {
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CatTag, KIND_ICON, bodyText, metaBits, titles } from './common';
 import { ChessPuzzle } from './Chess';
+import { ItemIdeas } from './Ideas';
 import { VideoBox } from './Video';
 
 const FULL_IMAGE = new Set(['artwork', 'image', 'comic']);
@@ -116,6 +117,7 @@ function SlideText({ item, explored, onClose }: { item: Item; explored?: boolean
           <small>Traduzione dell’estratto</small>
         </div>
       )}
+      <ItemIdeas item={item} />
       <Tags item={item} />
       <div class="row">
         <a class="btn small" href={item.url} target="_blank" rel="noopener">
@@ -232,7 +234,15 @@ export function Slide({ item, explored }: { item: Item; explored?: boolean }) {
             </>
           )}
           <SlideMeta item={item} />
-          <span class="slide-more">Apri</span>
+          <span class="slide-more">
+            {item.ideas?.length ? (
+              <>
+                <Icon name="bulb" size={15} /> {item.ideas.length} idee
+              </>
+            ) : (
+              'Apri'
+            )}
+          </span>
         </div>
         <Rail item={item} explored={explored} />
         {taps.heart}
@@ -259,7 +269,7 @@ export function Slide({ item, explored }: { item: Item; explored?: boolean }) {
         <SlideMeta item={item} />
         {item.imageNote && <div class="img-note">Immagine illustrativa</div>}
         <span class="slide-more">
-          <IconUp size={15} /> Leggi
+          {item.ideas?.length ? <Icon name="bulb" size={15} /> : <IconUp size={15} />} {item.ideas?.length ? `${item.ideas.length} idee` : 'Leggi'}
         </span>
       </div>
       <Rail item={item} explored={explored} />
@@ -391,6 +401,7 @@ export function Post({ item, explored }: { item: Item; explored?: boolean }) {
             {bodyText(item, mode)}
           </p>
         )}
+        <ItemIdeas item={item} />
         <Tags item={item} />
         {img.ok && item.imageNote && <p class="img-note muted" style={{ margin: '6px 0 0' }}>Immagine illustrativa · Wikipedia</p>}
         <button class="post-notes" onClick={() => openNotes(item)}>

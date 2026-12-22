@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { SLOT_LABEL, editionId, editionSlot, type Edition, type EditionIndex, type Item } from '../../shared/types';
-import { CaughtUpCard, EndCard, ExerciseCard, FinishedCard, NoFollowsCard, PauseCard, QuizCard, RecallCard, WeekCard } from '../cards/Specials';
+import { CaughtUpCard, EndCard, ExerciseCard, FinishedCard, NoFollowsCard, PauseCard, QuizCard, WeekCard } from '../cards/Specials';
 import { artYear, ClipsRail, FlashcardFlip, FlashQuiz, GuessYear, MoodCheck, ThisOrThat, TimedCard } from '../cards/Interactions';
+import { IdeasCard, RecallCard } from '../cards/Ideas';
+import { dueUnits, type Unit } from '../lib/ideas';
+import { itemTracks } from '../lib/speech';
 import { clipsDone, orderClips } from '../lib/clips';
-import { scoreItem } from '../lib/ranking';
+import { isMuted, scoreItem } from '../lib/ranking';
 import { Post, Slide } from '../cards/ItemCards';
 import { BellButton, StoriesBar, setCurrentEdition } from '../cards/Social';
 import { markSeen, toast } from '../lib/actions';
@@ -11,13 +14,14 @@ import { fetchEdition, fetchIndex, loadRecent } from '../lib/data';
 import { addDays, isoWeek, longDate, today } from '../lib/dates';
 import { exercisesFor, type FeedExercise } from '../lib/exercises';
 import { composeEdition } from '../lib/ranking';
-import { getState, setState, updateSettings, useAppState, type FeedOrder, type Flashcard, type SavedEntry } from '../lib/store';
+import { getState, setState, updateSettings, useAppState, type FeedOrder, type Flashcard } from '../lib/store';
 import { Icon, IconList, IconRefresh, IconStack } from '../ui/icons';
 
 type Entry =
   | { k: 'item'; item: Item; explored: boolean; main: boolean }
   | { k: 'ex'; ex: FeedExercise }
-  | { k: 'recall'; entry: SavedEntry }
+  | { k: 'recall'; unit: Unit }
+  | { k: 'ideas'; items: Item[] }
   | { k: 'week' }
   | { k: 'quiz' }
   | { k: 'end' }
@@ -39,7 +43,9 @@ interface PlanCtx {
   /** Contenuti dell'edizione rimasti fuori dal feed principale: per "Questo o quello" e "Indovina l'anno". */
   spare: Item[];
   clips: Item[];
-  recall?: SavedEntry;
+  recall?: Unit;
+  /** Contenuti con idee, dal più adatto a te. */
+  ideas: Item[];
   ex: FeedExercise[];
   moodToday: boolean;
   card?: Flashcard;
@@ -98,10 +104,11 @@ function planMain(c: PlanCtx): { plan: Map<number, Entry>; skip: Set<string> } {
   const clipsE = (): Entry | null => (clips ? ((clips = false), { k: 'clips', items: c.clips }) : null);
 
   const slots: [number, () => Entry | null][] = [
+    [2, () => (c.ideas.length >= 3 ? { k: 'ideas', items: c.ideas } : null)],
     [4, () => (c.ex[0] ? { k: 'ex', ex: c.ex[0] } : null)],
     [7, clipsE],
     [10, () => flash(10)],
-    [13, () => (c.recall ? { k: 'recall', entry: c.recall } : cardE())],
+    [13, () => (c.recall ? { k: 'recall', unit: c.recall } : cardE())],
     [16, () => tot() ?? moodE()],
     [19, () => (c.ex[1] ? { k: 'ex', ex: c.ex[1] } : null)],
     [22, () => guess() ?? timed()],
@@ -247,12 +254,7 @@ export function Today() {
   }, [key]);
   const order = useMemo(() => (edition ? ensureOrder(edition) : null), [edition]);
   // Il ripasso e il riepilogo si decidono all'apertura e restano fermi durante la lettura.
-  const recall = useMemo(() => {
-    const t = today();
-    return Object.values(getState().saved)
-      .filter((e) => e.review && e.review.next <= t)
-      .sort((a, b) => a.review!.next.localeCompare(b.review!.next))[0];
-  }, [key]);
+  const recall = useMemo(() => dueUnits(getState())[0], [key]);
   const showWeek = useMemo(() => {
     const st = getState();
     const dow = new Date().getDay();
@@ -280,6 +282,9 @@ export function Today() {
       spare,
       clips: clipsDone() ? [] : orderClips(edition.items),
       recall,
+      ideas: edition.items
+        .filter((i) => i.ideas?.length && !isMuted(i, st.weights))
+        .sort((a, b) => scoreItem(b, st.weights).total - scoreItem(a, st.weights).total),
       ex: exercisesFor(key),
       moodToday: st.moods.some((m) => m.at.slice(0, 10) === t),
       card: Object.values(st.cards)
@@ -509,13 +514,15 @@ export function Today() {
       case 'ex':
         return <ExerciseCard ex={e.ex} />;
       case 'recall':
-        return <RecallCard entry={e.entry} />;
+        return <RecallCard unit={e.unit} />;
+      case 'ideas':
+        return <IdeasCard items={e.items} tracks={() => itemTracks(mainItems)} />;
       case 'week':
         return <WeekCard />;
       case 'quiz':
         return <QuizCard items={mainItems} date={key} exclude={flashId} />;
       case 'end':
-        return <EndCard date={key} name={editionName} next={NEXT_EDITION[slot]} isToday={!stale} onMore={startDeep} />;
+        return <EndCard date={key} name={editionName} next={NEXT_EDITION[slot]} isToday={!stale} onMore={startDeep} tracks={() => itemTracks(mainItems)} />;
       case 'pause':
         return <PauseCard n={e.n} count={e.count} />;
       case 'finished':
