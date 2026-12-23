@@ -1,0 +1,89 @@
+[
+ {
+  "id": "2026-W52",
+  "theme": "archeologia",
+  "title": "Quello che la terra restituisce",
+  "intro": "Scavi e ritrovamenti che cambiano ciò che credevamo di sapere sul passato.",
+  "date": "2026-12-23",
+  "steps": [
+   {
+    "idea": {
+     "title": "Khaemwaset, il primo egittologo",
+     "text": "l'impegno di Khaemwaset nella conservazione dei monumenti reali lo ha portato a essere considerato il mondo’s first Egyptologist. La sua dedizione alla manutenzione e al restauro delle strutture storiche dimostra un interesse per la storia e l'archeologia che anticipa le pratiche degli egittologi successivi."
+    },
+    "itemId": "f743902292f4",
+    "title": "Archeologi in Egitto hanno scoperto un imponente complesso funerario risalente a 3.200 anni fa e tre sarcofagi legati alla famiglia reale di Ramses II",
+    "url": "https://www.smithsonianmag.com/smart-news/archaeologists-in-egypt-unearthed-a-3200-year-old-burial-shaft-and-three-sarcophagi-linked-to-the-royal-family-of-ramses-ii-180990106/",
+    "sourceId": "smithsonian",
+    "sourceName": "Smithsonian Magazine",
+    "category": "storia",
+    "image": "https://th-thumbnailer.cdn-si-edu.com/_cwJQDfs7VeBPFgrKLniGTgyNdo=/420x240/filters:focal(640x430:641x431)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/87/e4/87e485b3-42ea-4d00-acff-cd401a0dacea/969735378_1601302075364666_3935581678210319307_n.jpg"
+   },
+   {
+    "idea": {
+     "title": "Ascolta la Musica del Mondo Antico: Dalle Flauti di 40.000 Anni Fa alle Canzoni Greche Antiche",
+     "text": "Un video esplora la storia della musica antica, partendo da flauti risalenti a 40.000 anni fa fino alle canzoni greche antiche. L'esperienza più vicina alla coscienza dei nostri antenati è ascoltare i suoni che producevano."
+    },
+    "itemId": "1de3cb6ed011",
+    "title": "Ascolta la Musica del Mondo Antico: Dalle Flauti di 40.000 Anni Fa alle Canzoni Greche Antiche",
+    "url": "https://www.openculture.com/2026/11/listen-to-the-music-of-the-ancient-world-from-40000-year-old-flutes-to-ancient-greek-songs.html",
+    "sourceId": "openculture",
+    "sourceName": "Open Culture",
+    "category": "arte",
+    "image": "https://i.ytimg.com/vi/2nWf_OXdKz8/maxresdefault.jpg"
+   },
+   {
+    "idea": {
+     "title": "Archeologi scavano un ascia intatta di 6.000 anni",
+     "text": "Archeologi hanno scoperto una testa di ascia perfettamente conservata risalente a 6.000 anni fa, non utilizzata come arma in battaglia. L'oggetto è stato ritrovato in un sito archeologico e rappresenta una scoperta significativa."
+    },
+    "itemId": "99bd438f7168",
+    "title": "Archeologi scavano un ascia intatta di 6.000 anni",
+    "url": "https://nautil.us/archaeologists-just-dug-up-an-unused-completely-pristine-6000-year-old-axe-head-1287102/",
+    "sourceId": "nautilus",
+    "sourceName": "Nautilus",
+    "category": "storia",
+    "image": "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/11/01-axe.jpg?w=564"
+   },
+   {
+    "idea": {
+     "title": "Re dei giungli? Questo antico uomo aveva abilità sorprendenti per la sopravvivenza",
+     "text": "I resti dentali ritrovati in Cina sfatano l'idea che Homo erectus fosse limitato a foreste e savane. L’analisi suggerisce che questo antenato umano possedeva capacità di adattamento simili alle nostre."
+    },
+    "itemId": "80b73058fd12",
+    "title": "Re dei giungli? Questo antico uomo aveva abilità sorprendenti per la sopravvivenza",
+    "url": "https://www.nature.com/articles/d41586-026-03777-7",
+    "sourceId": "nature",
+    "sourceName": "Nature",
+    "category": "scienza",
+    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03777-7/d41586-026-03777-7_53993120.jpg"
+   },
+   {
+    "idea": {
+     "title": "Si conclude l’infinito cantiere del Salinas di Palermo. Il museo pubblico più antico di Sicilia torna alla città",
+     "text": "Dopo 17 anni di lavori, il Museo Archeologico Regionale Antonino Salinas a Palermo riapre al pubblico il 6 novembre 2026. L'edificio storico, originariamente un convento dei Padri Filippini, ospita ora le collezioni del museo in Piazza Olivella."
+    },
+    "itemId": "cf4e01d7feec",
+    "title": "Si conclude l’infinito cantiere del Salinas di Palermo. Il museo pubblico più antico di Sicilia torna alla città",
+    "url": "https://www.artribune.com/progettazione/2026/11/museo-salinas-palermo-riapertura-nuovo-allestimento/",
+    "sourceId": "artribune",
+    "sourceName": "Artribune",
+    "category": "cultura",
+    "image": "https://www.artribune.com/wp-content/uploads/2026/11/salinas-agora.jpg"
+   },
+   {
+    "idea": {
+     "title": "Ho esplorato la casa di una misteriosa civiltà antica – e non dimenticherò mai quello che ho visto",
+     "text": "Un team è tornato da un viaggio sull'isola greca di Amorgos, scoprendo l'antica isola di Keros, centro di una cultura cicladica misteriosa precedente alla Grecia classica. L'area archeologica è protetta per prevenire il saccheggio e offre viste panoramiche sulla zona circostante."
+    },
+    "itemId": "5fbc4e9699ba",
+    "title": "Ho esplorato la casa di una misteriosa civiltà antica – e non dimenticherò mai quello che ho visto",
+    "url": "https://www.historyextra.com/membership/ancient-civilisation-greece/",
+    "sourceId": "historyextra",
+    "sourceName": "HistoryExtra",
+    "category": "storia",
+    "image": "https://images.production.immediate.co.uk/volatile/sites/7/2026/11/ALL1aweb-ready-55ee743-e1794582526670.jpg"
+   }
+  ]
+ }
+]
