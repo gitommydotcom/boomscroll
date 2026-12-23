@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-23-mattina",
- "updatedAt": "2026-12-23T10:20:56.998Z",
+ "latest": "2026-12-23-pomeriggio",
+ "updatedAt": "2026-12-23T18:36:03.022Z",
  "editions": [
+  {
+   "id": "2026-12-23-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-23",
+   "generatedAt": "2026-12-23T16:31:05.116Z",
+   "count": 92,
+   "highlights": [
+    "Il 2025: L'Anno in Cui la Matematica Ha Cambiato per Sempre il Suo Corso",
+    "Penny, here",
+    "Hera e i suoi cubesat tra le rocce vaganti"
+   ],
+   "categories": {
+    "scienza": 16,
+    "arte": 6,
+    "divertimento": 3,
+    "poesia": 3,
+    "lingue": 2,
+    "tech": 15,
+    "cultura": 6,
+    "universita": 5,
+    "storia": 6,
+    "natura": 4,
+    "notizie": 14,
+    "psicologia": 3,
+    "design": 5,
+    "curiosita": 3,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-23-mattina",
    "slot": "mattina",
