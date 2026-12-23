@@ -1,3 +1,5 @@
+import { sentenceCase } from './italian';
+import { sameStory } from './percorsi';
 import { describe, expect, it } from 'vitest';
 import { clipTitle, keepShort, puzzlePosition, type RawItem } from './fetchers';
 import { cleanItem } from '../shared/clean';
@@ -301,5 +303,18 @@ describe('idee', () => {
   });
   it('i temi dei percorsi sono tutti diversi', () => {
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
+  });
+});
+
+describe('rifiniture delle idee', () => {
+  it('abbassa le maiuscole ma tiene nomi e sigle', () => {
+    const src = 'Researchers at MIT said that Thoreau was a curious man. The discoveries of MIT surprised them.';
+    expect(sentenceCase('SCOPERTE STRAORDINARIE DAL MIT NEL 2026', src)).toBe('Scoperte straordinarie dal MIT nel 2026');
+    expect(sentenceCase('La Curiosità Come Fonte d’Ispirazione per Thoreau', src)).toBe('La curiosità come fonte d’ispirazione per Thoreau');
+    expect(sentenceCase('I ricordi cambiano a Londra', src)).toBe('I ricordi cambiano a Londra');
+  });
+  it('riconosce due contenuti sulla stessa notizia', () => {
+    expect(sameStory('La tomba di Khaemwaset.', 'Il principe Khaemwaset restaurava monumenti.')).toBe(true);
+    expect(sameStory('La tomba di Khaemwaset.', 'Una spada trovata in Francia.')).toBe(false);
   });
 });

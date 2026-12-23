@@ -54,7 +54,7 @@ Se nessuno risponde, l'edizione esce lo stesso con gli estratti delle fonti.
 
 ### Idee e percorsi
 
-- `pipeline/ideas.ts` rilegge il testo di circa 20 contenuti per edizione e ne ricava le idee. Le scarta se non sono in italiano, se si ripetono o se contengono numeri che nel testo non ci sono. Se il testo è troppo corto resta solo il riassunto. Il tempo massimo è `BOOMSCROLL_IDEAS_MINUTES` (25).
+- `pipeline/ideas.ts` rilegge il testo di circa 20 contenuti per edizione e ne ricava le idee. Le scarta se non sono in italiano, se si ripetono, se hanno parole che non esistono (dizionario `hunspell-it`) o se contengono numeri che nel testo non ci sono. Se il testo è troppo corto resta solo il riassunto. Il tempo massimo è `BOOMSCROLL_IDEAS_MINUTES` (25).
 - `pipeline/percorsi.ts` crea un percorso a settimana dall'archivio, su uno dei temi elencati nel file: 5-6 idee, una per fonte. Finisce in `public/data/percorsi.json`.
 - `shared/lang.ts` e `shared/clean.ts` tolgono quiz e titoli in un'altra lingua, anche dalle edizioni già uscite.
 - Idee salvate, raccolte, note e ripassi stanno solo sul dispositivo (`src/lib/ideas.ts`).

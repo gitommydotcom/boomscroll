@@ -6,6 +6,7 @@
 import { looksItalian } from '../shared/lang';
 import type { Idea, Item } from '../shared/types';
 import type { RawItem } from './fetchers';
+import { sentenceCase, wellWritten } from './italian';
 import { ProviderDown, providers, str, type AiTask, type Provider } from './llm';
 import { decodeEntities, http, htmlToText, sleep } from './util';
 
@@ -15,8 +16,8 @@ const TASK: AiTask = {
 Un'idea è una sola: una scoperta, un principio, una spiegazione o un consiglio che vale la pena ricordare tra un anno.
 
 Regole:
-- da 2 a 4 idee, tutte diverse tra loro. Meglio 2 buone che 4 ripetitive.
-- titolo: l'idea in una frase breve, da 3 a 9 parole, con la maiuscola solo all'inizio. Deve dire l'idea, non l'argomento: "I ricordi cambiano ogni volta che li richiami", non "La memoria".
+- SEMPRE almeno 2 idee, al massimo 4, tutte diverse tra loro. Meglio 2 buone che 4 ripetitive.
+- titolo: l'idea in una frase breve, da 3 a 9 parole, scritta come una frase normale (mai tutto maiuscolo). Deve dire l'idea, non l'argomento: "I ricordi cambiano ogni volta che li richiami", non "La memoria".
 - testo: 2 o 3 frasi, da 25 a 60 parole. Si capisce da solo, senza aver letto altro: spiega il perché o il come, con un esempio se il testo lo dà.
 - usa SOLO informazioni presenti nel testo ricevuto: niente dati, nomi o cifre inventati.
 - scrivi SEMPRE in italiano semplice e corretto, anche se il testo è in un'altra lingua. Niente "l'articolo", "l'autore dice", "in questo video".
@@ -31,7 +32,7 @@ Rispondi SOLO con {"items": [{"id": "...", "idee": [{"titolo": "...", "testo": "
           type: 'object',
           properties: {
             id: str,
-            idee: { type: 'array', items: { type: 'object', properties: { titolo: str, testo: str }, required: ['titolo', 'testo'] } },
+            idee: { type: 'array', minItems: 2, maxItems: 4, items: { type: 'object', properties: { titolo: str, testo: str }, required: ['titolo', 'testo'] } },
           },
           required: ['id', 'idee'],
         },
@@ -64,19 +65,22 @@ const META = /\b(l['’]articolo|l['’]autore|l['’]autrice|questo (articolo|v
 
 const tidy = (x: unknown) => (typeof x === 'string' ? x.replace(/(\*\*|__|`)/g, '').replace(/\s+/g, ' ').trim() : '');
 
-export function validateIdeas(raw: unknown, source: string): Idea[] {
+export function validateIdeas(raw: unknown, source: string, why?: Record<string, number>): Idea[] {
   if (!Array.isArray(raw)) return [];
   const known = new Set(numbers(source));
   const out: Idea[] = [];
+  const drop = (reason: string) => void (why && (why[reason] = (why[reason] ?? 0) + 1));
   for (const r of raw) {
-    const title = tidy(r?.titolo ?? r?.title).replace(/^["“«]|["”»]$/g, '').replace(/^\d+[.)]\s*/, '').replace(/[.:]$/, '');
+    const title = sentenceCase(tidy(r?.titolo ?? r?.title).replace(/^["“«]|["”»]$/g, '').replace(/^\d+[.)]\s*/, '').replace(/[.:]$/, ''), source);
     const text = tidy(r?.testo ?? r?.text);
-    if (title.length < 10 || title.length > 95 || EMPTY_TITLE.test(title)) continue;
-    if (text.length < 90 || text.length > 520 || !/[.!?»”)]$/.test(text)) continue;
-    if (!looksItalian(title) || !looksItalian(text) || META.test(`${title} ${text}`)) continue;
-    if (numbers(`${title} ${text}`).some((n) => !known.has(n))) continue;
-    if (out.some((o) => overlap(o.text, text) > 0.6 || overlap(o.title, title) > 0.75)) continue;
-    out.push({ title, text });
+    if (title.length < 10 || title.length > 95 || EMPTY_TITLE.test(title)) drop('titolo');
+    else if (text.length < 90 || text.length > 520 || !/[.!?»”)]$/.test(text)) drop('lunghezza');
+    else if (!looksItalian(title) || !looksItalian(text)) drop('lingua');
+    else if (META.test(`${title} ${text}`)) drop('parla dell’articolo');
+    else if (numbers(`${title} ${text}`).some((n) => !known.has(n))) drop('numeri');
+    else if (out.some((o) => overlap(o.text, text) > 0.6 || overlap(o.title, title) > 0.75)) drop('ripetuta');
+    else if (!wellWritten(title, text, source)) drop('parole sbagliate');
+    else out.push({ title, text });
     if (out.length === 4) break;
   }
   return out;
@@ -105,6 +109,8 @@ export async function readPage(url: string): Promise<string> {
 /** Una sola richiesta per contenuto; se un servizio smette di funzionare si passa al successivo. */
 export class IdeaWriter {
   private queue: Provider[] = process.env.BOOMSCROLL_NO_AI ? [] : providers();
+  /** Quante idee sono state scartate, e perché. */
+  readonly dropped: Record<string, number> = {};
   constructor(private deadline: number) {}
   get available() {
     return this.queue.length > 0 && Date.now() < this.deadline;
@@ -115,7 +121,7 @@ export class IdeaWriter {
       try {
         const out = await p.complete([{ id: 'i0', lang, title, text }], TASK);
         if (p.pauseMs) await sleep(p.pauseMs);
-        return validateIdeas(out[0]?.idee ?? out[0]?.ideas, `${title}\n${text}`);
+        return validateIdeas(out[0]?.idee ?? out[0]?.ideas, `${title}\n${text}`, this.dropped);
       } catch (e) {
         if (!(e instanceof ProviderDown)) {
           console.log(`  ⚠️  idee: ${(e as Error).message}`);
@@ -165,6 +171,6 @@ export async function addIdeas(items: Item[], raws: Map<string, RawItem>, writer
     item.ideas = ideas;
     done++;
   }
-  console.log(`💡 Idee: ${done} contenuti su ${tried} provati, ${items.reduce((n, i) => n + (i.ideas?.length ?? 0), 0)} schede`);
+  console.log(`💡 Idee: ${done} contenuti su ${tried} provati, ${items.reduce((n, i) => n + (i.ideas?.length ?? 0), 0)} schede. Scartate: ${JSON.stringify(writer.dropped)}`);
   return done;
 }

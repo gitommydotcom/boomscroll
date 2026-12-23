@@ -49,6 +49,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Dizionario italiano, per scartare le idee con parole inventate
+        continue-on-error: true
+        run: sudo apt-get install -y -q hunspell hunspell-it || (sudo apt-get update -q && sudo apt-get install -y -q hunspell hunspell-it)
       - name: Avvia l'IA locale (modello open source sul runner, gratis)
         if: env.HAS_GEMINI != 'true'
         # Se l'IA locale non parte, l'edizione esce comunque con gli estratti delle fonti.

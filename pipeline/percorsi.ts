@@ -128,6 +128,10 @@ async function ideaOf(item: Item, theme: Theme, writer: IdeaWriter): Promise<Ide
   return title && item.summary.length >= 90 ? { title, text: item.summary } : null;
 }
 
+/** Nomi propri lunghi di un testo: due contenuti che ne condividono uno raccontano la stessa notizia. */
+const names = (s: string) => new Set((s.match(/(?<=\p{Ll}[ ’'])\p{Lu}\p{Ll}{5,}/gu) ?? []).filter((w) => !/^(Universit|Antich|Medioevo|Rinascimento)/.test(w)));
+export const sameStory = (a: string, b: string) => [...names(a)].some((n) => names(b).has(n));
+
 /** Crea il percorso della settimana, se manca. Restituisce quello nuovo. */
 export async function weeklyPercorso(week: string, date: string, writer: IdeaWriter, dry = false): Promise<Percorso | null> {
   const list = await readPercorsi();
@@ -143,7 +147,7 @@ export async function weeklyPercorso(week: string, date: string, writer: IdeaWri
     for (const item of candidates) {
       if (steps.length === STEPS) break;
       const idea = await ideaOf(item, theme, writer);
-      if (!idea || steps.some((s) => overlap(s.idea.text, idea.text) > 0.55)) continue;
+      if (!idea || steps.some((s) => overlap(s.idea.text, idea.text) > 0.55 || sameStory(`${s.title}. ${s.idea.text}`, `${item.titleIt ?? item.title}. ${idea.text}`))) continue;
       steps.push({
         idea,
         itemId: item.id,
