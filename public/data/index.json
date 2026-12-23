@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-22-sera",
- "updatedAt": "2026-12-22T21:34:00.033Z",
+ "latest": "2026-12-23-mattina",
+ "updatedAt": "2026-12-23T00:59:13.659Z",
  "editions": [
+  {
+   "id": "2026-12-23-mattina",
+   "slot": "mattina",
+   "date": "2026-12-23",
+   "generatedAt": "2026-12-22T23:30:23.928Z",
+   "count": 67,
+   "highlights": [
+    "I 10 Scoperti Più Importanti di MIT nel 2026",
+    "Archeologi in Egitto hanno scoperto un imponente loculo funerario risalente a 3.200 anni fa e tre sarcofagi collegati alla famiglia reale di Ramses II",
+    "NASA programma emergenze con passeggiate spaziali sulla Stazione Spaziale Internazionale a causa di un problema termico"
+   ],
+   "categories": {
+    "arte": 4,
+    "curiosita": 4,
+    "poesia": 1,
+    "divertimento": 3,
+    "tech": 11,
+    "notizie": 15,
+    "universita": 6,
+    "storia": 3,
+    "scienza": 8,
+    "natura": 2,
+    "filosofia": 1,
+    "design": 4,
+    "cultura": 2,
+    "psicologia": 1,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-12-22-sera",
    "slot": "sera",
