@@ -1,7 +1,39 @@
 {
- "latest": "2026-12-23-pomeriggio",
- "updatedAt": "2026-12-23T18:36:03.022Z",
+ "latest": "2026-12-23-sera",
+ "updatedAt": "2026-12-23T22:00:04.468Z",
  "editions": [
+  {
+   "id": "2026-12-23-sera",
+   "slot": "sera",
+   "date": "2026-12-23",
+   "generatedAt": "2026-12-23T20:38:07.399Z",
+   "count": 78,
+   "highlights": [
+    "Denti antichi in Cina meridionale provengono da una linea di ominidi irrisolta",
+    "Alzheimer, perché alcuni cervelli resistono?",
+    "Come sentirsi interi in un mondo rotto: l'antidoto contro la disperazione di un astronauta"
+   ],
+   "categories": {
+    "arte": 6,
+    "poesia": 2,
+    "divertimento": 2,
+    "universita": 5,
+    "tech": 14,
+    "curiosita": 4,
+    "psicologia": 2,
+    "design": 7,
+    "scienza": 9,
+    "cultura": 4,
+    "filosofia": 1,
+    "produttivita": 2,
+    "natura": 2,
+    "notizie": 14,
+    "abitudini": 1,
+    "lingue": 1,
+    "storia": 1,
+    "antropologia": 1
+   }
+  },
   {
    "id": "2026-12-23-pomeriggio",
    "slot": "pomeriggio",
