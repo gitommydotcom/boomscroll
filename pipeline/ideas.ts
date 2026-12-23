@@ -6,11 +6,13 @@
 import { looksItalian } from '../shared/lang';
 import type { Idea, Item } from '../shared/types';
 import type { RawItem } from './fetchers';
-import { sentenceCase, wellWritten } from './italian';
+import { capSentences, sentenceCase, wellWritten } from './italian';
 import { ProviderDown, providers, str, type AiTask, type Provider } from './llm';
 import { decodeEntities, http, htmlToText, sleep } from './util';
 
 const TASK: AiTask = {
+  // Quattro idee ne occupano circa 600: oltre, il modello si sta ripetendo.
+  maxTokens: 1000,
   system: `Sei il redattore di Boomscroll. Ricevi un testo e ne ricavi le IDEE più utili e durature, in italiano.
 
 Un'idea è una sola: una scoperta, un principio, una spiegazione o un consiglio che vale la pena ricordare tra un anno.
@@ -72,7 +74,7 @@ export function validateIdeas(raw: unknown, source: string, why?: Record<string,
   const drop = (reason: string) => void (why && (why[reason] = (why[reason] ?? 0) + 1));
   for (const r of raw) {
     const title = sentenceCase(tidy(r?.titolo ?? r?.title).replace(/^["“«]|["”»]$/g, '').replace(/^\d+[.)]\s*/, '').replace(/[.:]$/, ''), source);
-    const text = tidy(r?.testo ?? r?.text);
+    const text = capSentences(tidy(r?.testo ?? r?.text));
     if (title.length < 10 || title.length > 95 || EMPTY_TITLE.test(title)) drop('titolo');
     else if (text.length < 90 || text.length > 520 || !/[.!?»”)]$/.test(text)) drop('lunghezza');
     else if (!looksItalian(title) || !looksItalian(text)) drop('lingua');
@@ -135,14 +137,18 @@ export class IdeaWriter {
   }
 }
 
-/** Le categorie che invecchiano in un giorno danno poche idee: vengono dopo le altre. */
-const PERISHABLE = new Set(['notizie', 'divertimento', 'vicino']);
+/**
+ * La cronaca resta fuori: invecchia in un giorno e parla di persone reali, e un'idea riscritta
+ * male può attribuire a qualcuno il contrario di ciò che ha detto. Fuori anche l'oroscopo.
+ */
+const NO_IDEAS = new Set(['notizie', 'vicino']);
+const HOROSCOPE = /^(ariete|toro|gemelli|cancro|leone|vergine|bilancia|scorpione|sagittario|capricorno|acquario|pesci|oroscopo\b.*)$/i;
 
 export function ideaCandidates(items: Item[], max: number): Item[] {
-  const score = (i: Item) => i.quality + (i.interest ?? 3) / 5 - (PERISHABLE.has(i.category) ? 0.5 : 0) - (i.kind === 'video' ? 0.1 : 0);
+  const score = (i: Item) => i.quality + (i.interest ?? 3) / 5 - (i.category === 'divertimento' ? 0.5 : 0) - (i.kind === 'video' ? 0.1 : 0);
   const perCat = new Map<string, number>();
   return [...items]
-    .filter((i) => ['article', 'paper', 'video'].includes(i.kind) && !i.short)
+    .filter((i) => ['article', 'paper', 'video'].includes(i.kind) && !i.short && !NO_IDEAS.has(i.category) && !HOROSCOPE.test(i.title.trim()))
     .sort((a, b) => score(b) - score(a))
     .filter((i) => {
       const n = perCat.get(i.category) ?? 0;

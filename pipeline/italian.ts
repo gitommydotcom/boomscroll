@@ -38,6 +38,12 @@ const LOANS = new Set('app chatbot benchmark dataset social smart feed deepfake 
 /** Parole tronche che restano sole senza l'apostrofo. */
 const ELIDED = /^(l|d|un|c|s|m|t|v|n|gl|dell|nell|all|dall|sull|coll|quell|quest|cos|dov|com|anch|nient|tutt|mezz|sant|bell|buon|grand|quand|quant|senz|\p{L}*ant)$/u;
 
+/** Maiuscola all'inizio di ogni frase; le abbreviazioni corte ("es.", "ecc.") non chiudono una frase. */
+export const capSentences = (text: string) => text.replace(/(^["“«]?|\p{L}{4,}["”»)]?[.!?]["”»)]?\s+["“«]?)(\p{Ll})/gu, (_, before: string, c: string) => before + c.toUpperCase());
+
+/** Il genitivo inglese rimasto nel testo: "il mondo’s first". Nei nomi ("McDonald's") va bene. */
+const ENGLISH = /(?<!\p{L})\p{Ll}+['’]s(?!\p{L})/u;
+
 let missing = false;
 /** Le parole che il dizionario italiano non conosce, nomi propri esclusi. Senza dizionario: nessuna. */
 export function unknownWords(text: string): string[] {
@@ -56,6 +62,7 @@ export function unknownWords(text: string): string[] {
  * e solo se li usa la fonte. "Datasset" o "complexa" non esistono in nessuna lingua: idea scartata.
  */
 export function wellWritten(title: string, text: string, source: string): boolean {
+  if (ENGLISH.test(`${title} ${text}`)) return false;
   // La maiuscola iniziale non deve nascondere una parola sbagliata.
   const first = /^\p{L}+/u.exec(title)?.[0] ?? '';
   const known = new Set((source.toLowerCase().match(/\p{L}+/gu) ?? []));

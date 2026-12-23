@@ -132,10 +132,15 @@ async function ideaOf(item: Item, theme: Theme, writer: IdeaWriter): Promise<Ide
 const names = (s: string) => new Set((s.match(/(?<=\p{Ll}[ ’'])\p{Lu}\p{Ll}{5,}/gu) ?? []).filter((w) => !/^(Universit|Antich|Medioevo|Rinascimento)/.test(w)));
 export const sameStory = (a: string, b: string) => [...names(a)].some((n) => names(b).has(n));
 
-/** Crea il percorso della settimana, se manca. Restituisce quello nuovo. */
+/** Le tappe rimaste senza un'idea scritta dall'IA: al suo posto c'è il riassunto. */
+export const unwritten = (p: Percorso) => p.steps.filter((s) => s.idea.title === s.title).length;
+
+/** Crea il percorso della settimana, se manca o se l'IA non era riuscita a scriverne le idee. Restituisce quello nuovo. */
 export async function weeklyPercorso(week: string, date: string, writer: IdeaWriter, dry = false): Promise<Percorso | null> {
-  const list = await readPercorsi();
-  if (list.some((p) => p.id === week)) return null;
+  const all = await readPercorsi();
+  const current = all.find((p) => p.id === week);
+  if (current && (unwritten(current) <= 2 || !writer.available)) return null;
+  const list = all.filter((p) => p !== current);
   const items = await archive();
   const used = new Set(list.flatMap((p) => p.steps.map((s) => s.itemId)));
   // Il tema meno usato, nell'ordine dell'elenco, con abbastanza materiale nuovo.
@@ -161,6 +166,7 @@ export async function weeklyPercorso(week: string, date: string, writer: IdeaWri
     }
     if (steps.length < MIN_STEPS) continue;
     const percorso: Percorso = { id: week, theme: theme.id, title: theme.title, intro: theme.intro, date, steps };
+    if (current && unwritten(percorso) >= unwritten(current)) return null;
     console.log(`🧭 Percorso ${week}: ${theme.title} (${steps.length} idee da ${steps.map((s) => s.sourceName).join(', ')})`);
     if (!dry) await writeFile(FILE, JSON.stringify([percorso, ...list], null, 1));
     return percorso;

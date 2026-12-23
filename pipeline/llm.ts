@@ -88,6 +88,8 @@ export class ProviderDown extends Error {}
 export interface AiTask {
   system: string;
   schema: object;
+  /** Lunghezza massima della risposta del modello locale (predefinita: 1600). */
+  maxTokens?: number;
 }
 
 export interface Provider {
@@ -230,11 +232,14 @@ function ollama(host: string, model: string): Provider {
             stream: false,
             format: useSchema ? task.schema : 'json',
             keep_alive: '30m',
-            options: { temperature: 0.3, repeat_penalty: 1.15, num_ctx: 6144, num_predict: 1600 },
+            options: { temperature: 0.3, repeat_penalty: 1.15, num_ctx: 6144, num_predict: task.maxTokens ?? 1600 },
             messages: messages(payload, task),
           }),
         });
       } catch (e) {
+        // Node interrompe da solo una risposta che non arriva entro 5 minuti: è un contenuto difficile, non un server spento.
+        const slow = (e as Error).name === 'AbortError' || (e as { cause?: { code?: string } }).cause?.code === 'UND_ERR_HEADERS_TIMEOUT';
+        if (slow && ++consecutiveErrors < 3) throw new Error('risposta troppo lenta');
         throw new ProviderDown(`server non raggiungibile: ${(e as Error).message}`);
       }
       if (!res.ok) {

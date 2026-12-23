@@ -1,10 +1,11 @@
-import { sentenceCase } from './italian';
-import { sameStory } from './percorsi';
+import { capSentences, sentenceCase, wellWritten } from './italian';
+import { sameStory, unwritten } from './percorsi';
 import { describe, expect, it } from 'vitest';
 import { clipTitle, keepShort, puzzlePosition, type RawItem } from './fetchers';
 import { cleanItem } from '../shared/clean';
+import type { Item, Percorso } from '../shared/types';
 import { looksItalian } from '../shared/lang';
-import { articleText, validateIdeas } from './ideas';
+import { articleText, ideaCandidates, validateIdeas } from './ideas';
 import { THEMES } from './percorsi';
 import { validate } from './llm';
 import { parseFeed } from './rss';
@@ -316,5 +317,23 @@ describe('rifiniture delle idee', () => {
   it('riconosce due contenuti sulla stessa notizia', () => {
     expect(sameStory('La tomba di Khaemwaset.', 'Il principe Khaemwaset restaurava monumenti.')).toBe(true);
     expect(sameStory('La tomba di Khaemwaset.', 'Una spada trovata in Francia.')).toBe(false);
+  });
+});
+
+describe('rifiniture delle idee', () => {
+  it('mette la maiuscola a inizio frase, non dopo le abbreviazioni', () => {
+    expect(capSentences('l’idea è questa. piccole dosi (es. caffè) aiutano. "ogni giorno conta."')).toBe('L’idea è questa. Piccole dosi (es. caffè) aiutano. "Ogni giorno conta."');
+  });
+  it('scarta il genitivo inglese ma non i nomi', () => {
+    expect(wellWritten('Il primo egittologo', 'Fu il mondo’s first a farlo.', 'the world’s first')).toBe(false);
+    expect(wellWritten('Il panino di McDonald’s', 'La catena McDonald’s apre a Roma.', 'McDonald’s Roma')).toBe(true);
+  });
+  it('non ricava idee da cronaca e oroscopo', () => {
+    const item = (id: string, category: string, title: string) => ({ id, category, title, kind: 'article', quality: 0.8 }) as unknown as Item;
+    expect(ideaCandidates([item('a', 'notizie', 'Fatti'), item('b', 'produttivita', 'Sagittario'), item('c', 'scienza', 'Leone marino'), item('d', 'vicino', 'Città')], 9).map((i) => i.id)).toEqual(['c']);
+  });
+  it('riconosce le tappe senza idea scritta', () => {
+    const step = (title: string, idea: string) => ({ title, idea: { title: idea, text: '' } });
+    expect(unwritten({ steps: [step('A', 'A'), step('B', 'Un’idea')] } as unknown as Percorso)).toBe(1);
   });
 });
