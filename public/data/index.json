@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-24-pomeriggio",
- "updatedAt": "2026-12-24T18:31:31.480Z",
+ "latest": "2026-12-24-sera",
+ "updatedAt": "2026-12-24T21:50:29.956Z",
  "editions": [
+  {
+   "id": "2026-12-24-sera",
+   "slot": "sera",
+   "date": "2026-12-24",
+   "generatedAt": "2026-12-24T20:37:00.659Z",
+   "count": 66,
+   "highlights": [
+    "AI può rilevare l’ipertensione tramite segnali smartwatch",
+    "Impianto Nervoso Ripristina il Controllo della Vescica e dell'Intestino in Animali con Lesioni Spinali",
+    "Il sistema Epstein spiegato dai dati"
+   ],
+   "categories": {
+    "arte": 5,
+    "divertimento": 3,
+    "poesia": 1,
+    "scienza": 11,
+    "natura": 4,
+    "tech": 9,
+    "cultura": 4,
+    "storia": 3,
+    "universita": 3,
+    "notizie": 14,
+    "curiosita": 3,
+    "design": 4,
+    "filosofia": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-24-pomeriggio",
    "slot": "pomeriggio",
