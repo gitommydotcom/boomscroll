@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-24-mattina",
- "updatedAt": "2026-12-24T10:33:51.190Z",
+ "latest": "2026-12-24-pomeriggio",
+ "updatedAt": "2026-12-24T18:31:31.480Z",
  "editions": [
+  {
+   "id": "2026-12-24-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-24",
+   "generatedAt": "2026-12-24T16:24:13.233Z",
+   "count": 81,
+   "highlights": [
+    "L'architettura nascosta delle sinapsi",
+    "MIT ingegneri trasformano i rifiuti plastici in ingredienti alimentari",
+    "Cambiamento climatico: più nuvole notturne amplificano il riscaldamento globale"
+   ],
+   "categories": {
+    "arte": 6,
+    "divertimento": 4,
+    "poesia": 1,
+    "universita": 5,
+    "storia": 5,
+    "psicologia": 3,
+    "cultura": 5,
+    "scienza": 13,
+    "notizie": 13,
+    "natura": 4,
+    "tech": 12,
+    "curiosita": 2,
+    "design": 5,
+    "produttivita": 2,
+    "antropologia": 1
+   }
+  },
   {
    "id": "2026-12-24-mattina",
    "slot": "mattina",
