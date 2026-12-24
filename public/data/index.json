@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-23-sera",
- "updatedAt": "2026-12-23T22:00:04.468Z",
+ "latest": "2026-12-24-mattina",
+ "updatedAt": "2026-12-24T10:33:51.190Z",
  "editions": [
+  {
+   "id": "2026-12-24-mattina",
+   "slot": "mattina",
+   "date": "2026-12-24",
+   "generatedAt": "2026-12-24T09:13:14.911Z",
+   "count": 76,
+   "highlights": [
+    "Telechirurgia Robotica: Un Successo in Angola",
+    "Scoperta di un Mosaico a Pebble: Un Banchetto con Alessandro Magno",
+    "NoMad Singapore: Hotel con interni artistici e richiami al patrimonio creativo della città"
+   ],
+   "categories": {
+    "arte": 6,
+    "lingue": 3,
+    "curiosita": 4,
+    "poesia": 1,
+    "divertimento": 2,
+    "storia": 3,
+    "scienza": 12,
+    "cultura": 4,
+    "design": 5,
+    "filosofia": 1,
+    "tech": 12,
+    "notizie": 14,
+    "natura": 3,
+    "universita": 2,
+    "psicologia": 4
+   }
+  },
   {
    "id": "2026-12-23-sera",
    "slot": "sera",
