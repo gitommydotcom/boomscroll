@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-25-pomeriggio",
- "updatedAt": "2026-12-25T17:57:55.318Z",
+ "latest": "2026-12-25-sera",
+ "updatedAt": "2026-12-25T21:45:46.239Z",
  "editions": [
+  {
+   "id": "2026-12-25-sera",
+   "slot": "sera",
+   "date": "2026-12-25",
+   "generatedAt": "2026-12-25T20:31:13.838Z",
+   "count": 53,
+   "highlights": [
+    "1914: In varie zone del fronte occidentale, nell'ambito della prima guerra mondiale, si verificano una serie di \"cessate il fuoco\" non ufficiali e non autorizzati conosciuti come tregua di Natale.",
+    "La Finlandia Distrugge un Missile Russo, Segno della Fermezza dell'OTAN",
+    "Perù: il bilancio della frana, causata dalle piogge legate a El Niño, si aggrava con 73 morti"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 2,
+    "lingue": 1,
+    "universita": 4,
+    "tech": 11,
+    "natura": 3,
+    "curiosita": 1,
+    "notizie": 14,
+    "scienza": 4,
+    "storia": 2,
+    "design": 2,
+    "cultura": 1,
+    "psicologia": 1,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-12-25-pomeriggio",
    "slot": "pomeriggio",
