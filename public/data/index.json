@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-24-sera",
- "updatedAt": "2026-12-24T21:50:29.956Z",
+ "latest": "2026-12-25-mattina",
+ "updatedAt": "2026-12-25T10:57:09.637Z",
  "editions": [
+  {
+   "id": "2026-12-25-mattina",
+   "slot": "mattina",
+   "date": "2026-12-25",
+   "generatedAt": "2026-12-25T09:24:47.430Z",
+   "count": 62,
+   "highlights": [
+    "Come le piume dei piedi degli uccelli sono scomparse e riapparso dal Giurassico",
+    "1725: J. S. Bach led the first performance of the Christmas cantata Unser Mund sei voll Lachens, BWV 110, making laughter audible in singing.",
+    "Cosa è successo dopo che George Washington ha guidato i suoi uomini attraverso il fiume Delaware nel Natale del 1776?"
+   ],
+   "categories": {
+    "arte": 5,
+    "lingue": 1,
+    "curiosita": 4,
+    "poesia": 1,
+    "divertimento": 3,
+    "universita": 3,
+    "storia": 3,
+    "natura": 4,
+    "design": 4,
+    "cultura": 2,
+    "psicologia": 2,
+    "notizie": 15,
+    "scienza": 6,
+    "tech": 8,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-24-sera",
    "slot": "sera",
