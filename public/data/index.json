@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-25-mattina",
- "updatedAt": "2026-12-25T10:57:09.637Z",
+ "latest": "2026-12-25-pomeriggio",
+ "updatedAt": "2026-12-25T17:57:55.318Z",
  "editions": [
+  {
+   "id": "2026-12-25-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-25",
+   "generatedAt": "2026-12-25T16:29:24.600Z",
+   "count": 56,
+   "highlights": [
+    "Pandacross Bianco Raro Catturato Finalmente sulla Telecamera",
+    "1991: Michail Gorbačëv rassegna le proprie dimissioni da presidente dell'Unione Sovietica.",
+    "Papa Leone prega per i bambini in Ucraina, Gaza e Sudan nel suo messaggio di Natale"
+   ],
+   "categories": {
+    "arte": 3,
+    "divertimento": 3,
+    "poesia": 1,
+    "natura": 5,
+    "universita": 2,
+    "filosofia": 2,
+    "scienza": 4,
+    "curiosita": 1,
+    "notizie": 14,
+    "tech": 13,
+    "produttivita": 1,
+    "cultura": 2,
+    "storia": 1,
+    "design": 3,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-25-mattina",
    "slot": "mattina",
