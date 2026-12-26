@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-25-sera",
- "updatedAt": "2026-12-25T21:45:46.239Z",
+ "latest": "2026-12-26-mattina",
+ "updatedAt": "2026-12-26T10:16:06.105Z",
  "editions": [
+  {
+   "id": "2026-12-26-mattina",
+   "slot": "mattina",
+   "date": "2026-12-26",
+   "generatedAt": "2026-12-26T08:58:12.686Z",
+   "count": 52,
+   "highlights": [
+    "Boko Haram uccide 56 soldati del Ciad vicino al confine con il Niger, afferma l'esercito",
+    "Russia colpisce Kiev: gran parte della città senza acqua dopo il braccio di ferro natalizio, afferma il sindaco",
+    "Sacche di libri e borse da levatrice, donne a cavallo contro la miseria"
+   ],
+   "categories": {
+    "arte": 2,
+    "lingue": 2,
+    "curiosita": 2,
+    "poesia": 1,
+    "divertimento": 2,
+    "scienza": 6,
+    "natura": 4,
+    "notizie": 14,
+    "storia": 3,
+    "cultura": 2,
+    "tech": 8,
+    "universita": 1,
+    "design": 4,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-25-sera",
    "slot": "sera",
