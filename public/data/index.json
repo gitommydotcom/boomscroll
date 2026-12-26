@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-26-pomeriggio",
- "updatedAt": "2026-12-26T16:50:23.625Z",
+ "latest": "2026-12-26-sera",
+ "updatedAt": "2026-12-26T20:35:56.507Z",
  "editions": [
+  {
+   "id": "2026-12-26-sera",
+   "slot": "sera",
+   "date": "2026-12-26",
+   "generatedAt": "2026-12-26T19:25:02.306Z",
+   "count": 38,
+   "highlights": [
+    "1919: La Vendita di Babe Ruth ai Yankees",
+    "Selenskyj avvisa di nuovi attacchi russi",
+    "Morte di 21 persone durante una folla per cibo e regali a Natale in Nigeria"
+   ],
+   "categories": {
+    "arte": 2,
+    "poesia": 1,
+    "divertimento": 1,
+    "universita": 1,
+    "natura": 4,
+    "storia": 3,
+    "tech": 5,
+    "curiosita": 1,
+    "notizie": 14,
+    "scienza": 1,
+    "design": 3,
+    "produttivita": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-26-pomeriggio",
    "slot": "pomeriggio",
