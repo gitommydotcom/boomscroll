@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-27-mattina",
- "updatedAt": "2026-12-27T10:14:20.276Z",
+ "latest": "2026-12-27-pomeriggio",
+ "updatedAt": "2026-12-27T17:41:57.518Z",
  "editions": [
+  {
+   "id": "2026-12-27-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-27",
+   "generatedAt": "2026-12-27T16:02:12.856Z",
+   "count": 47,
+   "highlights": [
+    "Data center assetati di potenza accolgono chip analogici nel 2027",
+    "Israele uccide capo militare Hezbollah in attacco importante nel Libano",
+    "Ondata di calore legata a El Niño in Bolivia uccide 13, dice il presidente"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 1,
+    "natura": 2,
+    "cultura": 5,
+    "tech": 8,
+    "notizie": 14,
+    "scienza": 3,
+    "storia": 2,
+    "filosofia": 1,
+    "design": 4,
+    "psicologia": 1,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2026-12-27-mattina",
    "slot": "mattina",
