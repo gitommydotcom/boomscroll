@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-27-pomeriggio",
- "updatedAt": "2026-12-27T17:41:57.518Z",
+ "latest": "2026-12-27-sera",
+ "updatedAt": "2026-12-27T20:46:51.418Z",
  "editions": [
+  {
+   "id": "2026-12-27-sera",
+   "slot": "sera",
+   "date": "2026-12-27",
+   "generatedAt": "2026-12-27T19:41:50.554Z",
+   "count": 41,
+   "highlights": [
+    "1612: Nettuno viene osservato per la prima volta da Galileo Galilei, ma non è riconosciuto come pianeta.",
+    "Il Camerun sconvolto dopo la tragica bousculade durante un concerto del rapper francese Tiakola",
+    "Concertone musicale trasformato in tragedia: 21 morti in Camerun"
+   ],
+   "categories": {
+    "arte": 3,
+    "poesia": 1,
+    "divertimento": 2,
+    "lingue": 1,
+    "scienza": 1,
+    "storia": 4,
+    "universita": 1,
+    "psicologia": 2,
+    "curiosita": 1,
+    "notizie": 14,
+    "tech": 8,
+    "cultura": 2,
+    "design": 1
+   }
+  },
   {
    "id": "2026-12-27-pomeriggio",
    "slot": "pomeriggio",
