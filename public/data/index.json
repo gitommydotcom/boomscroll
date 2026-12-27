@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-26-sera",
- "updatedAt": "2026-12-26T20:35:56.507Z",
+ "latest": "2026-12-27-mattina",
+ "updatedAt": "2026-12-27T10:14:20.276Z",
  "editions": [
+  {
+   "id": "2026-12-27-mattina",
+   "slot": "mattina",
+   "date": "2026-12-27",
+   "generatedAt": "2026-12-27T09:18:41.296Z",
+   "count": 43,
+   "highlights": [
+    "L’Ucraina che resiste: il centro di protesi avanzato di Lviv",
+    "L'Ambasciatore USA Descrive il Regime Cubano come 'Instabile'",
+    "Rumore antropico altera il comportamento di 80% delle specie studiate"
+   ],
+   "categories": {
+    "arte": 2,
+    "lingue": 1,
+    "curiosita": 3,
+    "poesia": 1,
+    "divertimento": 3,
+    "psicologia": 3,
+    "universita": 1,
+    "storia": 1,
+    "notizie": 14,
+    "natura": 2,
+    "tech": 5,
+    "design": 3,
+    "scienza": 4
+   }
+  },
   {
    "id": "2026-12-26-sera",
    "slot": "sera",
