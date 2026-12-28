@@ -1,5 +1,92 @@
 [
  {
+  "id": "2026-W53",
+  "theme": "creatività",
+  "title": "Da dove vengono le idee",
+  "intro": "Abitudini, vincoli e coincidenze dietro il lavoro creativo.",
+  "date": "2026-12-28",
+  "steps": [
+   {
+    "idea": {
+     "title": "Il terzo sé è la fonte della creatività",
+     "text": "Mary Oliver distingue tre tipi di sé: il bambino, legato al presente; il sé sociale, improntato alle obbligazioni; e un terzo sé, uno spazio di consapevolezza che alimenta l'energia creativa. Questo sé ha una 'fame per l'eternità'."
+    },
+    "itemId": "b6748b9007af",
+    "title": "Mary Oliver: Creatività, Tempo e Sé",
+    "url": "https://www.themarginalian.org/2026/12/26/mary-oliver-upstream-creativity-power-time/",
+    "sourceId": "marginalian",
+    "sourceName": "The Marginalian",
+    "category": "cultura",
+    "image": "https://i0.wp.com/www.themarginalian.org/wp-content/uploads/2016/10/maryoliver_upstream.jpg?fit=320%2C485&ssl=1"
+   },
+   {
+    "idea": {
+     "title": "Il viaggio ispira la creatività",
+     "text": "Viaggiare ha permesso a Jiun Ho di trovare ispirazione per il suo lavoro, osservando architetture, artigianato e l'interazione tra uomo e natura in luoghi diversi come le terrazze di Yuanyang o i grattacieli di Kuala Lumpur."
+    },
+    "itemId": "5ce2881ed2ae",
+    "title": "Friday Five With Jiun Ho: Un Mondo di Ispirazione nel Design",
+    "url": "https://design-milk.com/friday-five-jiun-ho-unbound/",
+    "sourceId": "designmilk",
+    "sourceName": "Design Milk",
+    "category": "design",
+    "image": "https://design-milk.com/images/2026/11/JH-portrait-with-Unbound1-e1793930462782-1500x1000.jpg"
+   },
+   {
+    "idea": {
+     "title": "L'intuizione è il cuore della musica",
+     "text": "Fabiola Reyna sostiene che la musica nasce dall'intuizione, un processo creativo guidato da emozioni come l’amore e il dolore. Trasformando questi sentimenti in un album, crea uno spazio di connessione per chi si sente disorientato tra diverse culture."
+    },
+    "itemId": "b2063d66536b",
+    "title": "Perché l'intuizione è il cuore della musica | Fabiola Reyna | TED",
+    "url": "https://www.youtube.com/watch?v=JL0VqB-Qs7I",
+    "sourceId": "yt-ted",
+    "sourceName": "TED",
+    "category": "arte",
+    "image": "https://i.ytimg.com/vi/JL0VqB-Qs7I/hqdefault.jpg"
+   },
+   {
+    "idea": {
+     "title": "Il lavoro può essere un gioco creativo",
+     "text": "Jack Emery ha trasformato il suo portafoglio in un videogioco ispirato a GTA, dimostrando come la creatività possa trovare espressione anche nel contesto professionale. L'idea di creare 'GTA Jackcity' riflette l'interesse per l'esperienza di gioco e la presentazione del proprio lavoro."
+    },
+    "itemId": "39d26f7e9d03",
+    "title": "Jack Emery ha trasformato il suo portfolio in una città giocabile ispirata a GTA",
+    "url": "https://www.creativeboom.com/inspiration/jack-emery-has-turned-his-portfolio-into-a-playable-gta-inspired-city/",
+    "sourceId": "creativeboom",
+    "sourceName": "Creative Boom",
+    "category": "design",
+    "image": "https://media.creativeboom.com/2f991c59-6e23-42e6-ac18-6da085e0bf4e/conversions/9ba4e7b5e44e60170c1d17ed3ac419dc34bf35cc-medium.webp"
+   },
+   {
+    "idea": {
+     "title": "L'attesa crea la possibilità creativa",
+     "text": "La creatività nasce dall’accettazione dell’attesa, non dalla sua negazione. Morelli e Iacono sottolineano come il desiderio, inteso come mancanza rivolta al futuro, sia fondamentale per l'atto creativo. La pausa tra l'immaginazione e la realizzazione è cruciale."
+    },
+    "itemId": "a2df72e44186",
+    "title": "La creazione per forza di levare",
+    "url": "https://www.doppiozero.com/la-creazione-per-forza-di-levare",
+    "sourceId": "doppiozero",
+    "sourceName": "Doppiozero",
+    "category": "filosofia",
+    "image": "https://www.doppiozero.com/sites/default/files/inline-images/81BDcsy1wYL._SL1500_.jpg"
+   },
+   {
+    "idea": {
+     "title": "Il futuro della creatività dipende dal supporto",
+     "text": "Un sondaggio di professionisti evidenzia le sfide per i giovani nel settore creativo, sottolineando la necessità di un sostegno concreto e di opportunità per il loro sviluppo. La difficoltà incontrata da chi inizia è legata alla mancanza di risorse e di accesso al mondo del lavoro."
+    },
+    "itemId": "a48c24b7a2e1",
+    "title": "Caterina Bianchini: non possiamo chiedere dove si trovano i buoni designer se non aiutiamo nessuno a diventarlo",
+    "url": "https://www.itsnicethat.com/career-predictions/caterina-bianchini",
+    "sourceId": "itsnicethat",
+    "sourceName": "It's Nice That",
+    "category": "design",
+    "image": "https://admin.itsnicethat.com/images/5xqVcnhBNXTl9qk3A81JnLWomDg=/284299/width-1440/POV-heasder.jpg"
+   }
+  ]
+ },
+ {
   "id": "2026-W52",
   "theme": "archeologia",
   "title": "Quello che la terra restituisce",

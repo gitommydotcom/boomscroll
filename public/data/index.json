@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-27-sera",
- "updatedAt": "2026-12-27T20:46:51.418Z",
+ "latest": "2026-12-28-mattina",
+ "updatedAt": "2026-12-28T11:56:26.893Z",
  "editions": [
+  {
+   "id": "2026-12-28-mattina",
+   "slot": "mattina",
+   "date": "2026-12-28",
+   "generatedAt": "2026-12-28T10:14:03.302Z",
+   "count": 65,
+   "highlights": [
+    "I modelli climatici sottovalutano il rischio di ondate di calore estreme",
+    "Misterioso anello cosmico nascosto nella Via Lattea",
+    "Disneyland: la costruzione in un anno – filmati originali"
+   ],
+   "categories": {
+    "natura": 5,
+    "arte": 5,
+    "lingue": 4,
+    "curiosita": 3,
+    "poesia": 2,
+    "divertimento": 3,
+    "tech": 11,
+    "scienza": 6,
+    "storia": 3,
+    "cultura": 2,
+    "notizie": 14,
+    "design": 4,
+    "psicologia": 1,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-12-27-sera",
    "slot": "sera",
