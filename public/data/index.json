@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-28-mattina",
- "updatedAt": "2026-12-28T11:56:26.893Z",
+ "latest": "2026-12-28-pomeriggio",
+ "updatedAt": "2026-12-28T21:26:04.684Z",
  "editions": [
+  {
+   "id": "2026-12-28-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-28",
+   "generatedAt": "2026-12-28T19:59:56.388Z",
+   "count": 78,
+   "highlights": [
+    "Il calcolo simile al cervello sta per arrivare ai consumatori nel 2027",
+    "Cosa Aspettarsi dallo Spazio nel 2027",
+    "Un lander giapponese potrebbe aver osservato per la prima volta un frammento del mantello lunare"
+   ],
+   "categories": {
+    "scienza": 11,
+    "arte": 6,
+    "poesia": 1,
+    "divertimento": 3,
+    "universita": 3,
+    "design": 7,
+    "cultura": 4,
+    "curiosita": 4,
+    "filosofia": 3,
+    "notizie": 15,
+    "tech": 10,
+    "storia": 5,
+    "psicologia": 2,
+    "natura": 2,
+    "produttivita": 2
+   }
+  },
   {
    "id": "2026-12-28-mattina",
    "slot": "mattina",
