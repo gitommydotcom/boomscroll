@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-28-pomeriggio",
- "updatedAt": "2026-12-28T21:26:04.684Z",
+ "latest": "2026-12-28-sera",
+ "updatedAt": "2026-12-29T00:49:43.884Z",
  "editions": [
+  {
+   "id": "2026-12-28-sera",
+   "slot": "sera",
+   "date": "2026-12-28",
+   "generatedAt": "2026-12-29T00:10:22.830Z",
+   "count": 56,
+   "highlights": [
+    "Una Nuova Mostra Esplora Come Due Ragazzi del Colorado Hanno Creato un Fenomeno Culturale Globale con ‘South Park’",
+    "Un misterioso anello cosmico nascosto dietro la Via Lattea",
+    "Attacco USA a Cuba: cronaca dell'escalation sotto Trump"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 4,
+    "universita": 1,
+    "scienza": 7,
+    "tech": 11,
+    "cultura": 3,
+    "notizie": 14,
+    "filosofia": 1,
+    "storia": 3,
+    "natura": 2,
+    "produttivita": 1,
+    "curiosita": 1,
+    "design": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-28-pomeriggio",
    "slot": "pomeriggio",
