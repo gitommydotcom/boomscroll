@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-29-pomeriggio",
- "updatedAt": "2026-12-29T18:18:05.008Z",
+ "latest": "2026-12-29-sera",
+ "updatedAt": "2026-12-29T23:32:57.273Z",
  "editions": [
+  {
+   "id": "2026-12-29-sera",
+   "slot": "sera",
+   "date": "2026-12-29",
+   "generatedAt": "2026-12-29T21:49:47.439Z",
+   "count": 64,
+   "highlights": [
+    "Nicolaus Cusanus",
+    "'È Incredibile': Conosci il Panda Bianco di Cina?",
+    "Ursula K. Le Guin sul significato della vita"
+   ],
+   "categories": {
+    "arte": 4,
+    "poesia": 1,
+    "divertimento": 3,
+    "universita": 3,
+    "notizie": 17,
+    "tech": 10,
+    "storia": 3,
+    "design": 4,
+    "psicologia": 3,
+    "filosofia": 2,
+    "natura": 4,
+    "scienza": 8,
+    "curiosita": 1,
+    "abitudini": 1
+   }
+  },
   {
    "id": "2026-12-29-pomeriggio",
    "slot": "pomeriggio",
