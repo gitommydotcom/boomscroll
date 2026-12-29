@@ -1,7 +1,34 @@
 {
- "latest": "2026-12-28-sera",
- "updatedAt": "2026-12-29T00:49:43.884Z",
+ "latest": "2026-12-29-mattina",
+ "updatedAt": "2026-12-29T11:38:12.597Z",
  "editions": [
+  {
+   "id": "2026-12-29-mattina",
+   "slot": "mattina",
+   "date": "2026-12-29",
+   "generatedAt": "2026-12-29T09:55:30.586Z",
+   "count": 64,
+   "highlights": [
+    "Una mappa per comprendere la diplomazia spaziale",
+    "Cosa è successo alle Sette Meraviglie del Mondo Antico – e come apparivano nei loro giorni di gloria",
+    "Fascismo trumpiano, perché l’attacco a Cuba arriva proprio adesso"
+   ],
+   "categories": {
+    "natura": 5,
+    "arte": 6,
+    "lingue": 2,
+    "curiosita": 3,
+    "poesia": 1,
+    "divertimento": 3,
+    "universita": 2,
+    "notizie": 15,
+    "scienza": 7,
+    "storia": 4,
+    "design": 3,
+    "tech": 11,
+    "psicologia": 2
+   }
+  },
   {
    "id": "2026-12-28-sera",
    "slot": "sera",
