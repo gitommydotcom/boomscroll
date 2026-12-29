@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-29-mattina",
- "updatedAt": "2026-12-29T11:38:12.597Z",
+ "latest": "2026-12-29-pomeriggio",
+ "updatedAt": "2026-12-29T18:18:05.008Z",
  "editions": [
+  {
+   "id": "2026-12-29-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-29",
+   "generatedAt": "2026-12-29T17:09:16.096Z",
+   "count": 68,
+   "highlights": [
+    "Felice Giornata del Dominio Pubblico! Inizia nel 2027, Sarà Libero di Richiamare Boris Karloff's 'Frankenstein' e Béla Lugosi's 'Dracula' Dalla Tomba",
+    "Risultati Preliminari del 2026: Implicazioni Potenziali in Dinamica, Materia Oscura e Matematica",
+    "Svelato il mistero della Laguna"
+   ],
+   "categories": {
+    "scienza": 11,
+    "arte": 4,
+    "divertimento": 2,
+    "poesia": 1,
+    "universita": 2,
+    "storia": 3,
+    "curiosita": 4,
+    "natura": 4,
+    "cultura": 4,
+    "notizie": 14,
+    "design": 5,
+    "tech": 11,
+    "filosofia": 1,
+    "produttivita": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-29-mattina",
    "slot": "mattina",
