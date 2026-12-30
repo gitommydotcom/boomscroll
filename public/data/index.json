@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-29-sera",
- "updatedAt": "2026-12-29T23:32:57.273Z",
+ "latest": "2026-12-30-mattina",
+ "updatedAt": "2026-12-30T10:50:37.188Z",
  "editions": [
+  {
+   "id": "2026-12-30-mattina",
+   "slot": "mattina",
+   "date": "2026-12-30",
+   "generatedAt": "2026-12-30T09:45:58.377Z",
+   "count": 64,
+   "highlights": [
+    "L'Impatto Globale dell'El Niño: Secondo le Immagini NASA",
+    "Israele sta devastando l’ecosistema del sud del Libano",
+    "1924: Edwin Hubble annuncia che gran parte delle nebulose, prima osservate con telescopi meno potenti, non facevano parte della nostra galassia come si credeva, ma erano esse stesse galassie fuori dalla nostra Via Lattea."
+   ],
+   "categories": {
+    "natura": 6,
+    "arte": 6,
+    "lingue": 2,
+    "curiosita": 3,
+    "divertimento": 3,
+    "poesia": 1,
+    "scienza": 6,
+    "universita": 1,
+    "cultura": 3,
+    "notizie": 14,
+    "tech": 12,
+    "storia": 3,
+    "design": 3,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-29-sera",
    "slot": "sera",
