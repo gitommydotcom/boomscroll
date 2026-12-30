@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-30-mattina",
- "updatedAt": "2026-12-30T10:50:37.188Z",
+ "latest": "2026-12-30-pomeriggio",
+ "updatedAt": "2026-12-30T18:38:45.433Z",
  "editions": [
+  {
+   "id": "2026-12-30-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-30",
+   "generatedAt": "2026-12-30T16:57:18.778Z",
+   "count": 67,
+   "highlights": [
+    "Mammiferi: Più schemi di rigenerazione degli arti di quanto si pensasse",
+    "Polanski: di me e di mio padre",
+    "Siamo più vicini che mai a un nuovo vaccino contro la tubercolosi"
+   ],
+   "categories": {
+    "arte": 4,
+    "divertimento": 2,
+    "poesia": 1,
+    "lingue": 1,
+    "cultura": 3,
+    "universita": 1,
+    "curiosita": 3,
+    "produttivita": 2,
+    "scienza": 9,
+    "psicologia": 3,
+    "storia": 4,
+    "tech": 11,
+    "notizie": 14,
+    "natura": 5,
+    "design": 4
+   }
+  },
   {
    "id": "2026-12-30-mattina",
    "slot": "mattina",
