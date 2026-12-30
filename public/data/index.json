@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-30-pomeriggio",
- "updatedAt": "2026-12-30T18:38:45.433Z",
+ "latest": "2026-12-30-sera",
+ "updatedAt": "2026-12-30T22:49:28.439Z",
  "editions": [
+  {
+   "id": "2026-12-30-sera",
+   "slot": "sera",
+   "date": "2026-12-30",
+   "generatedAt": "2026-12-30T21:17:18.400Z",
+   "count": 61,
+   "highlights": [
+    "11 Milestones Ingegneristici da Aspettarsi nel 2027",
+    "Almeno 4.400 uomini, donne e bambini morti o scomparsi sulle rotte migratorie marittime nel 2026, secondo l'UNHCR",
+    "I cactus, piante costruite per la siccità, non riescono a far fronte alle estreme condizioni climatiche"
+   ],
+   "categories": {
+    "scienza": 10,
+    "arte": 3,
+    "poesia": 1,
+    "divertimento": 2,
+    "natura": 5,
+    "design": 3,
+    "universita": 1,
+    "cultura": 4,
+    "lingue": 1,
+    "storia": 4,
+    "tech": 11,
+    "notizie": 14,
+    "curiosita": 1,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-30-pomeriggio",
    "slot": "pomeriggio",
