@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-31-pomeriggio",
- "updatedAt": "2026-12-31T19:06:29.355Z",
+ "latest": "2026-12-31-sera",
+ "updatedAt": "2026-12-31T22:05:06.214Z",
  "editions": [
+  {
+   "id": "2026-12-31-sera",
+   "slot": "sera",
+   "date": "2026-12-31",
+   "generatedAt": "2026-12-31T21:21:46.567Z",
+   "count": 60,
+   "highlights": [
+    "Hubble Spots a Host Star Dramatically Stripping Away a Planet’s Atmosphere",
+    "1993: Brandon Teena, un uomo trans americano, rapito e ucciso in Nebraska",
+    "Morti Improbabili: Almeno 65 Vittime dopo il Ribaltamento di Valanghe in Kashmir"
+   ],
+   "categories": {
+    "arte": 3,
+    "poesia": 1,
+    "divertimento": 2,
+    "scienza": 6,
+    "produttivita": 2,
+    "universita": 1,
+    "natura": 4,
+    "storia": 6,
+    "tech": 11,
+    "notizie": 14,
+    "curiosita": 3,
+    "filosofia": 2,
+    "design": 2,
+    "cultura": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-31-pomeriggio",
    "slot": "pomeriggio",
