@@ -1,7 +1,37 @@
 {
- "latest": "2026-12-31-mattina",
- "updatedAt": "2026-12-31T10:40:20.779Z",
+ "latest": "2026-12-31-pomeriggio",
+ "updatedAt": "2026-12-31T19:06:29.355Z",
  "editions": [
+  {
+   "id": "2026-12-31-pomeriggio",
+   "slot": "pomeriggio",
+   "date": "2026-12-31",
+   "generatedAt": "2026-12-31T17:08:18.408Z",
+   "count": 70,
+   "highlights": [
+    "Approccio basato sull'IA potrebbe sbloccare magneti più potenti per l'energia da fusione",
+    "Una pittura di crocifisso secolare scoperta nascosta dietro un ritratto di Hernán Cortés",
+    "La Casa dei Silos a Berlino, Germania"
+   ],
+   "categories": {
+    "scienza": 13,
+    "arte": 4,
+    "divertimento": 2,
+    "poesia": 1,
+    "lingue": 1,
+    "natura": 6,
+    "cultura": 4,
+    "universita": 1,
+    "curiosita": 3,
+    "notizie": 12,
+    "tech": 10,
+    "storia": 3,
+    "psicologia": 2,
+    "design": 5,
+    "produttivita": 2,
+    "filosofia": 1
+   }
+  },
   {
    "id": "2026-12-31-mattina",
    "slot": "mattina",
