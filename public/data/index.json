@@ -1,7 +1,35 @@
 {
- "latest": "2026-12-30-sera",
- "updatedAt": "2026-12-30T22:49:28.439Z",
+ "latest": "2026-12-31-mattina",
+ "updatedAt": "2026-12-31T10:40:20.779Z",
  "editions": [
+  {
+   "id": "2026-12-31-mattina",
+   "slot": "mattina",
+   "date": "2026-12-31",
+   "generatedAt": "2026-12-31T09:47:30.232Z",
+   "count": 63,
+   "highlights": [
+    "Come gli scienziati hanno trasformato un pesce in un laser",
+    "Qubrics, l’album dei quasar è (quasi) completo",
+    "Potresti un giorno illuminare una stanza indossando gioielli in legno che brillano grazie a funghi bioluminescenti"
+   ],
+   "categories": {
+    "natura": 3,
+    "arte": 6,
+    "lingue": 1,
+    "curiosita": 7,
+    "divertimento": 5,
+    "scienza": 7,
+    "universita": 1,
+    "notizie": 16,
+    "tech": 8,
+    "psicologia": 2,
+    "storia": 1,
+    "cultura": 2,
+    "design": 3,
+    "poesia": 1
+   }
+  },
   {
    "id": "2026-12-30-sera",
    "slot": "sera",
