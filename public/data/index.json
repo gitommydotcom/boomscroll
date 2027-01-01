@@ -1,7 +1,35 @@
 {
- "latest": "2027-01-01-pomeriggio",
- "updatedAt": "2027-01-01T18:21:01.005Z",
+ "latest": "2027-01-01-sera",
+ "updatedAt": "2027-01-01T23:09:14.579Z",
  "editions": [
+  {
+   "id": "2027-01-01-sera",
+   "slot": "sera",
+   "date": "2027-01-01",
+   "generatedAt": "2027-01-01T21:41:57.937Z",
+   "count": 55,
+   "highlights": [
+    "1863: Abraham Lincoln proclama l'abolizione della schiavitù.",
+    "Vortici quantistici esotici possono essere modellati con bolle di sapone",
+    "Disney rilascia il trailer completo per la seconda stagione di Ahsoka"
+   ],
+   "categories": {
+    "arte": 2,
+    "divertimento": 2,
+    "poesia": 1,
+    "natura": 3,
+    "scienza": 8,
+    "psicologia": 2,
+    "universita": 1,
+    "storia": 3,
+    "curiosita": 3,
+    "notizie": 14,
+    "tech": 9,
+    "design": 4,
+    "cultura": 2,
+    "produttivita": 1
+   }
+  },
   {
    "id": "2027-01-01-pomeriggio",
    "slot": "pomeriggio",
