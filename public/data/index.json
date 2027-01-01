@@ -1,7 +1,36 @@
 {
- "latest": "2026-12-31-sera",
- "updatedAt": "2026-12-31T22:05:06.214Z",
+ "latest": "2027-01-01-mattina",
+ "updatedAt": "2027-01-01T11:15:11.600Z",
  "editions": [
+  {
+   "id": "2027-01-01-mattina",
+   "slot": "mattina",
+   "date": "2027-01-01",
+   "generatedAt": "2027-01-01T10:06:38.507Z",
+   "count": 52,
+   "highlights": [
+    "Marren Akeyo: la giovane ambientalista keniana che chiede azioni per il clima",
+    "VisualFD-27k: Creazione di Dialoghi Audio-Visivi Full-Duplex a 27.300 Ore con Streaming Causal Visione-Voce",
+    "Analisi: EV, centri dati e calore estivo aumentano la domanda di elettricità nel Regno Unito nel 2026"
+   ],
+   "categories": {
+    "natura": 5,
+    "arte": 3,
+    "lingue": 1,
+    "curiosita": 6,
+    "poesia": 1,
+    "divertimento": 2,
+    "cultura": 2,
+    "scienza": 5,
+    "tech": 6,
+    "notizie": 12,
+    "storia": 1,
+    "abitudini": 1,
+    "produttivita": 4,
+    "design": 2,
+    "psicologia": 1
+   }
+  },
   {
    "id": "2026-12-31-sera",
    "slot": "sera",
