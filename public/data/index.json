@@ -1,7 +1,34 @@
 {
- "latest": "2027-01-01-sera",
- "updatedAt": "2027-01-01T23:09:14.579Z",
+ "latest": "2027-01-02-mattina",
+ "updatedAt": "2027-01-02T10:59:47.436Z",
  "editions": [
+  {
+   "id": "2027-01-02-mattina",
+   "slot": "mattina",
+   "date": "2027-01-02",
+   "generatedAt": "2027-01-02T09:31:37.089Z",
+   "count": 56,
+   "highlights": [
+    "1968: Christiaan Barnard esegue a Città del Capo il secondo trapianto di cuore.",
+    "Sheila Hicks: All'Artista Leggendaria, ai 92 Anni, sul Segreto della Vitalità Creativa",
+    "IN DIRETTA, Iran: Israele conferma di aver preso di mira il Supremo Leader Mojtaba Khamenei e cerca di sapere se è morto; il conflitto si estende in tutta la regione dopo i bombardamenti israeliani-am"
+   ],
+   "categories": {
+    "arte": 7,
+    "lingue": 2,
+    "curiosita": 5,
+    "poesia": 1,
+    "divertimento": 2,
+    "psicologia": 2,
+    "notizie": 14,
+    "tech": 10,
+    "design": 3,
+    "natura": 3,
+    "cultura": 1,
+    "scienza": 4,
+    "storia": 2
+   }
+  },
   {
    "id": "2027-01-01-sera",
    "slot": "sera",
